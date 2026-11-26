@@ -255,33 +255,58 @@ func timelineLimit(opts UserTimelineOptions) (int, error) {
 	return limit, nil
 }
 
-// UserReplies returns recent indexed replies authored by handle from X's
-// reverse-chronological Latest Search. It has an independent cursor from
-// UserTimeline; consumers merge the two streams by tweet ID and CreatedAt.
+// UserReplies returns replies authored by handle from X's profile Posts &
+// Replies timeline, excluding other authors, posts and reposts. Contextual
+// replies remain available for ingestion; only primary items identified by
+// UserRepliesWithContinuity may establish chronological overlap in backfills.
+// It has an independent cursor from UserTimeline. Cursors from the former
+// Latest Search implementation are incompatible and must be discarded.
+// Limit bounds scanned timeline entries; filtered pages may contain no replies
+// while still returning NextCursor, which callers must follow for backfills.
 func (c *Client) UserReplies(ctx context.Context, handle string, opts UserTimelineOptions) (TimelinePage, error) {
+	page, err := c.UserRepliesWithContinuity(ctx, handle, opts)
+	return page.TimelinePage, err
+}
+
+// ReplyTimelinePage retains all authored replies for ingestion and separately
+// identifies primary chronological items. Contextual ancestors cannot prove
+// backfill overlap. Unknown module metadata supplies no anchor.
+type ReplyTimelinePage struct {
+	TimelinePage
+	ContinuityAnchorIDs []string `json:"continuityAnchorIds"`
+}
+
+// UserRepliesWithContinuity reads profile replies with primary-item provenance.
+// Use only ContinuityAnchorIDs for backfill boundaries and checkpoint selection.
+func (c *Client) UserRepliesWithContinuity(ctx context.Context, handle string, opts UserTimelineOptions) (ReplyTimelinePage, error) {
 	limit, err := timelineLimit(opts)
 	if err != nil {
-		return TimelinePage{}, err
+		return ReplyTimelinePage{}, err
 	}
 	normalized, ok := xapi.ValidHandle(handle)
 	if !ok {
-		return TimelinePage{}, fmt.Errorf("invalid reply author handle %q", handle)
+		return ReplyTimelinePage{}, fmt.Errorf("invalid reply author handle %q", handle)
 	}
-	var result TimelinePage
+	var result ReplyTimelinePage
 	err = c.withAccount(ctx, func(ctx context.Context, api *xapi.Client) error {
-		tweets, cursor, err := api.SearchPageAlignedFrom(ctx, "from:"+normalized+" filter:replies", limit, strings.TrimSpace(opts.Cursor), opts.MaxPages)
+		tweets, cursor, err := api.UserRepliesPageAlignedFrom(ctx, normalized, limit, strings.TrimSpace(opts.Cursor), opts.MaxPages)
 		if err != nil {
 			return err
 		}
 		for _, post := range tweets {
 			if !strings.EqualFold(post.Author.Username, normalized) {
-				return fmt.Errorf("reply search returned tweet %s by @%s while tracking @%s", post.ID, post.Author.Username, normalized)
+				return fmt.Errorf("reply timeline returned tweet %s by @%s while tracking @%s", post.ID, post.Author.Username, normalized)
 			}
 			if post.InReplyToStatusID == "" && (post.ConversationID == "" || post.ConversationID == post.ID) {
-				return fmt.Errorf("reply search returned non-reply tweet %s", post.ID)
+				return fmt.Errorf("reply timeline returned non-reply tweet %s", post.ID)
 			}
 		}
-		result = TimelinePage{Tweets: convertTimelineTweets(tweets), NextCursor: cursor}
+		result = ReplyTimelinePage{TimelinePage: TimelinePage{Tweets: convertTimelineTweets(tweets), NextCursor: cursor}}
+		for _, post := range tweets {
+			if post.IsContinuityAnchor() {
+				result.ContinuityAnchorIDs = append(result.ContinuityAnchorIDs, post.ID)
+			}
+		}
 		return nil
 	})
 	return result, err

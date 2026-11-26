@@ -42,6 +42,12 @@ var (
 		features: userTweetsFeatures,
 		roots:    [][]string{{"user", "result", "timeline", "timeline", "instructions"}, {"user", "result", "timeline_v2", "timeline", "instructions"}},
 	}
+	opUserTweetsAndReplies = timelineOp{
+		name:     "UserTweetsAndReplies",
+		features: userTweetsFeatures,
+		roots:    opUserTweets.roots,
+		post:     true,
+	}
 	opHomeTimeline = timelineOp{
 		name:     "HomeTimeline",
 		features: homeTimelineFeatures,
@@ -211,6 +217,36 @@ func (c *Client) userTimelineFrom(ctx context.Context, handle string, count int,
 // A non-nil skipped slice enables per-call reporting of unreadable posts.
 func (c *Client) UserTweetsPageAlignedByID(ctx context.Context, userID string, count int, cursor string, maxPages int, skipped *[]SkippedPost) ([]Tweet, string, error) {
 	return c.userTimelineByID(ctx, userID, count, cursor, maxPages, true, skipped)
+}
+
+// UserRepliesPageAlignedFrom reads the profile's Posts & Replies timeline.
+// Other authors and ordinary posts are excluded after parsing whole
+// pages, so the returned cursor never skips unreturned replies on a page.
+func (c *Client) UserRepliesPageAlignedFrom(ctx context.Context, handle string, count int, cursor string, maxPages int) ([]Tweet, string, error) {
+	user, err := c.UserByScreenName(ctx, handle)
+	if err != nil {
+		return nil, "", err
+	}
+	if maxPages <= 0 {
+		maxPages = timelinePageBudget(count)
+	}
+	tweets, next, err := c.pagedTimeline(ctx, opUserTweetsAndReplies, pagedOptions{
+		limit: count, maxPages: maxPages, cursor: strings.TrimSpace(cursor), fullPages: true,
+		pageDelay: c.userTweetsPageDelay,
+		variables: func(pageCount int, cursor string) map[string]any {
+			return withCursor(map[string]any{"userId": user.ID, "count": pageCount, "includePromotedContent": false, "withCommunity": true, "withVoice": true}, cursor)
+		},
+	})
+	if err != nil {
+		return nil, "", err
+	}
+	replies := make([]Tweet, 0, len(tweets))
+	for _, post := range tweets {
+		if post.AuthorID == user.ID && strings.EqualFold(post.Author.Username, handle) && post.RepostedTweet == nil && (post.InReplyToStatusID != "" || (post.ConversationID != "" && post.ConversationID != post.ID)) {
+			replies = append(replies, post)
+		}
+	}
+	return replies, next, nil
 }
 
 func (c *Client) userTimelineByID(ctx context.Context, userID string, count int, cursor string, maxPages int, fullPages bool, skipped *[]SkippedPost) ([]Tweet, string, error) {
@@ -392,7 +428,7 @@ func (c *Client) timelinePageFor(ctx context.Context, op timelineOp, variables m
 		return timelinePage{}, err
 	}
 	if strict {
-		return parseTimelinePageStrictWith(body, op.roots, strictParseOptions{skipUnreadablePosts: skipUnreadable || c.skipUnreadablePosts})
+		return parseTimelinePageStrictWith(body, op.roots, strictParseOptions{skipUnreadablePosts: skipUnreadable || c.skipUnreadablePosts, profileReplyAnchors: op.name == "UserTweetsAndReplies"})
 	}
 	return parseTimelinePage(body, op.roots)
 }
@@ -501,6 +537,7 @@ func (c *Client) pagedTimeline(ctx context.Context, op timelineOp, o pagedOption
 		added := 0
 		for _, t := range page.tweets {
 			if seen[t.ID] {
+				mergeContinuityAnchor(tweets, t)
 				continue
 			}
 			seen[t.ID] = true
@@ -788,6 +825,7 @@ func parseTimelinePageStrict(body []byte, roots [][]string) (timelinePage, error
 // strictParseOptions relaxes exactly one strict-parser rule, and only when a
 // caller asks for it. The zero value is the monitoring contract.
 type strictParseOptions struct {
+	profileReplyAnchors bool
 	// skipUnreadablePosts drops a tweet-typed entry whose post cannot be read
 	// and returns it in timelinePage.skipped, instead of failing the page:
 	// X served the post, or the post it quotes or reposts, only as a preview;
@@ -983,6 +1021,8 @@ func parseStrictTimelineInstructionsWith(raw json.RawMessage, opts strictParseOp
 					if _, duplicate := seen[post.ID]; !duplicate {
 						seen[post.ID] = struct{}{}
 						tweets = append(tweets, post)
+					} else {
+						mergeContinuityAnchor(tweets, post)
 					}
 				}
 				if entryCursor != "" {
@@ -1004,9 +1044,14 @@ func parseStrictTimelineInstructionsWith(raw json.RawMessage, opts strictParseOp
 			}
 			skipped = append(skipped, entrySkipped...)
 			for _, post := range entryTweets {
+				if typeName == "TimelinePinEntry" {
+					post.continuityAnchor = false
+				}
 				if _, duplicate := seen[post.ID]; !duplicate {
 					seen[post.ID] = struct{}{}
 					tweets = append(tweets, post)
+				} else {
+					mergeContinuityAnchor(tweets, post)
 				}
 			}
 			if entryCursor != "" {
@@ -1030,6 +1075,18 @@ func parseStrictTimelineInstructionsWith(raw json.RawMessage, opts strictParseOp
 func parseStrictTimelineEntry(raw json.RawMessage) ([]Tweet, string, error) {
 	tweets, _, cursor, err := parseStrictTimelineEntryWith(raw, strictParseOptions{})
 	return tweets, cursor, err
+}
+
+func mergeContinuityAnchor(tweets []Tweet, post Tweet) {
+	if !post.continuityAnchor {
+		return
+	}
+	for i := range tweets {
+		if tweets[i].ID == post.ID {
+			tweets[i].continuityAnchor = true
+			return
+		}
+	}
 }
 
 func parseStrictTimelineEntryWith(raw json.RawMessage, opts strictParseOptions) ([]Tweet, []SkippedPost, string, error) {
@@ -1076,6 +1133,29 @@ func parseStrictTimelineEntryWith(raw json.RawMessage, opts strictParseOptions) 
 	if err != nil {
 		return nil, nil, "", err
 	}
+	anchors := make(map[string]bool)
+	if opts.profileReplyAnchors && parsed.Content.Items != nil {
+		for _, item := range *parsed.Content.Items {
+			// Only explicit false identifies the focal profile item. Missing
+			// metadata is unknown, so it cannot prove chronological overlap.
+			if item.Dispensable == nil || *item.Dispensable {
+				continue
+			}
+			single := parsed
+			items := []timelineModuleItem{item}
+			single.Content.Items = &items
+			focal, err := collectFromEntry(single, false)
+			if err != nil {
+				return nil, nil, "", err
+			}
+			for _, node := range focal {
+				post, err := mapMonitoringTweet(node)
+				if err == nil {
+					anchors[post.ID] = true
+				}
+			}
+		}
+	}
 	tweets := make([]Tweet, 0, len(nodes))
 	var skipped []SkippedPost
 	for _, node := range nodes {
@@ -1093,6 +1173,7 @@ func parseStrictTimelineEntryWith(raw json.RawMessage, opts strictParseOptions) 
 			}
 			return nil, nil, "", err
 		}
+		post.continuityAnchor = opts.profileReplyAnchors && (parsed.Content.Items == nil || anchors[post.ID])
 		tweets = append(tweets, post)
 	}
 	return tweets, skipped, "", nil

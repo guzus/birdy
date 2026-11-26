@@ -317,6 +317,11 @@ func (c *Client) articlePlainText(ctx context.Context, userID, tweetID string) (
 func operationQueryIDs(operation string) []string {
 	envKey := "BIRDY_" + strings.ToUpper(camelToSnake(operation)) + "_QUERY_ID"
 	generated := queryIDs[operation]
+	// This native profile operation is not in bird's generated operation set.
+	// Verified against the authenticated X web client's POST operation.
+	if operation == "UserTweetsAndReplies" {
+		generated = []string{"FmuxExUC21Xn_C2NwtX5sQ"}
+	}
 
 	ids := make([]string, 0, len(generated)+2)
 	if override := strings.TrimSpace(os.Getenv(envKey)); override != "" {

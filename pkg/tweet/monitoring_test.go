@@ -253,43 +253,66 @@ func TestUserTimelineRejectsForeignOuterAuthor(t *testing.T) {
 	}
 }
 
-func TestUserRepliesUsesLatestSearchAndMapsReply(t *testing.T) {
+func TestUserRepliesUsesProfilePOSTAndMapsReply(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		op := r.URL.Path[strings.LastIndex(r.URL.Path, "/")+1:]
-		if op != "SearchTimeline" {
-			t.Errorf("operation = %q, want SearchTimeline", op)
+		if op == "UserByScreenName" {
+			_, _ = w.Write([]byte(`{"data":{"user":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}}}`))
+			return
+		}
+		if op != "UserTweetsAndReplies" || r.Method != "POST" {
+			t.Errorf("operation = %q, want POST UserTweetsAndReplies", op)
 		}
 		var variables map[string]any
 		_ = json.Unmarshal([]byte(r.URL.Query().Get("variables")), &variables)
-		if got := variables["rawQuery"]; got != "from:target filter:replies" {
-			t.Errorf("rawQuery = %v", got)
+		if got := variables["userId"]; got != "42" {
+			t.Errorf("userId = %v", got)
 		}
-		_, _ = w.Write([]byte(`{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[{"entries":[
+		if variables["cursor"] != "PREVIOUS" || variables["includePromotedContent"] != false {
+			t.Errorf("profile variables = %v", variables)
+		}
+		var body struct {
+			QueryID  string          `json:"queryId"`
+			Features map[string]bool `json:"features"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil || body.QueryID == "" || len(body.Features) == 0 {
+			t.Errorf("missing POST features/queryId: %+v err=%v", body, err)
+		}
+		_, _ = w.Write([]byte(`{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[
+			{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"1","core":{"user_results":{"result":{"rest_id":"99","legacy":{"screen_name":"ancestor","name":"Ancestor"}}}},"legacy":{"full_text":"foreign reply","in_reply_to_status_id_str":"0"}}}}}},
+			{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"3","core":{"user_results":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"ordinary post","conversation_id_str":"3"}}}}}},
 			{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","core":{"user_results":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"a reply","conversation_id_str":"1","in_reply_to_status_id_str":"1"}}}}}},
 			{"content":{"cursorType":"Bottom","value":"NEXT"}}
-		]}]}}}}}`))
+		]}]}}}}}}`))
 	}))
 	defer server.Close()
 
-	page, err := monitoringClient(t, server.URL).UserReplies(t.Context(), "@target", UserTimelineOptions{Limit: 1, MaxPages: 1})
+	page, err := monitoringClient(t, server.URL).UserRepliesWithContinuity(t.Context(), "@target", UserTimelineOptions{Limit: 1, MaxPages: 1, Cursor: "PREVIOUS"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if page.NextCursor != "NEXT" || len(page.Tweets) != 1 || !page.Tweets[0].IsReply() {
 		t.Fatalf("reply page = %+v", page)
 	}
+	if len(page.ContinuityAnchorIDs) != 1 || page.ContinuityAnchorIDs[0] != "2" {
+		t.Fatalf("continuity anchors = %v", page.ContinuityAnchorIDs)
+	}
 }
 
 func TestUserRepliesReadsReplacementEntryCursor(t *testing.T) {
 	var hits int
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/UserByScreenName") {
+			_, _ = w.Write([]byte(`{"data":{"user":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}}}`))
+			return
+		}
 		hits++
 		id := fmt.Sprint(hits)
 		cursor := fmt.Sprintf("C%d", hits)
-		_, _ = w.Write([]byte(`{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[
+		_, _ = w.Write([]byte(`{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[
 			{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"` + id + `","core":{"user_results":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"reply","conversation_id_str":"root","in_reply_to_status_id_str":"root"}}}}}}]},
 			{"type":"TimelineReplaceEntry","entry":{"content":{"entryType":"TimelineTimelineCursor","cursorType":"Bottom","value":"` + cursor + `"}}}
-		]}}}}}`))
+		]}}}}}}`))
 	}))
 	defer server.Close()
 
@@ -304,13 +327,17 @@ func TestUserRepliesReadsReplacementEntryCursor(t *testing.T) {
 
 func TestUserRepliesDefaultPageBudgetIsFinite(t *testing.T) {
 	var hits int
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/UserByScreenName") {
+			_, _ = w.Write([]byte(`{"data":{"user":{"result":{"rest_id":"42","legacy":{"screen_name":"target","name":"Target"}}}}}`))
+			return
+		}
 		hits++
 		cursor := fmt.Sprintf("C%d", hits)
-		_, _ = w.Write([]byte(`{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[{"entries":[` +
+		_, _ = w.Write([]byte(`{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[` +
 			`{"content":{"itemContent":{"__typename":"TimelineTweet","tweet_results":{}}}},` +
 			fmt.Sprintf(`{"content":{"cursorType":"Bottom","value":%q}}`, cursor) +
-			`] }]}}}}}`))
+			`] }]}}}}}}`))
 	}))
 	defer server.Close()
 
@@ -334,42 +361,42 @@ func TestMalformedTweetItemsCannotBecomeSuccessfulEmptyPages(t *testing.T) {
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserTimeline(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","legacy":{"full_text":"text whose author shape moved"}}}}}}]}]}}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","legacy":{"full_text":"text whose author shape moved"}}}}}}]}]}}}}}}}`,
 		},
 		{
 			name: "replies",
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserReplies(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","legacy":{"full_text":"text whose author shape moved"}}}}}}]}]}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","legacy":{"full_text":"text whose author shape moved"}}}}}}]}]}}}}}}`,
 		},
 		{
 			name: "posts missing tweet_results",
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserTimeline(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"__typename":"TimelineTweet"}}}]}]}}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"__typename":"TimelineTweet"}}}]}]}}}}}}}`,
 		},
 		{
 			name: "replies untyped empty tweet_results",
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserReplies(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{}}}}]}]}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{}}}}]}]}}}}}}`,
 		},
 		{
 			name: "posts malformed quote relation",
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserTimeline(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","core":{"user_results":{"result":{"legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"quote"},"quoted_status_result":{}}}}}}]}]}}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","core":{"user_results":{"result":{"legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"quote"},"quoted_status_result":{}}}}}}]}]}}}}}}}`,
 		},
 		{
 			name: "replies malformed repost relation",
 			call: func(c *Client) (TimelinePage, error) {
 				return c.UserReplies(t.Context(), "target", UserTimelineOptions{Limit: 1})
 			},
-			body: `{"data":{"search_by_raw_query":{"search_timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","core":{"user_results":{"result":{"legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"reply","conversation_id_str":"1","in_reply_to_status_id_str":"1","retweeted_status_result":{}}}}}}]}]}}}}}`,
+			body: `{"data":{"user":{"result":{"timeline":{"timeline":{"instructions":[{"entries":[{"content":{"itemContent":{"tweet_results":{"result":{"rest_id":"2","core":{"user_results":{"result":{"legacy":{"screen_name":"target","name":"Target"}}}},"legacy":{"full_text":"reply","conversation_id_str":"1","in_reply_to_status_id_str":"1","retweeted_status_result":{}}}}}}]}]}}}}}}`,
 		},
 	}
 	for _, tc := range tests {

@@ -78,6 +78,7 @@ type Tweet struct {
 	RepostedTweet *Tweet `json:"repostedTweet,omitempty"`
 
 	// Extra metadata stays unexported so --json remains byte-identical.
+	continuityAnchor      bool
 	quoteCount            int
 	viewCount             int
 	bookmarkCount         int
@@ -211,7 +212,11 @@ func (d *itemDiscriminator) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// IsContinuityAnchor identifies a primary profile-replies timeline item.
+func (t Tweet) IsContinuityAnchor() bool { return t.continuityAnchor }
+
 type timelineModuleItem struct {
+	Dispensable *bool        `json:"dispensable"`
 	ItemContent *itemContent `json:"itemContent"`
 	Item        *struct {
 		ItemContent *itemContent `json:"itemContent"`

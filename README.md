@@ -1050,7 +1050,7 @@ for _, post := range timeline.Tweets {
     fmt.Println(post.ID, post.RepostedTweet != nil)
 }
 
-// Replies are a separate Latest Search stream with an independent cursor.
+// Replies are a separate profile Posts & Replies stream with an independent cursor.
 replies, err := client.UserReplies(ctx, "@thsottiaux", tweet.UserTimelineOptions{
     Limit: 100,
 })
@@ -1120,7 +1120,16 @@ Notes:
 - Following-user descriptions and counts are pointers: `nil` means X omitted
   the value, while a pointer to zero or an empty string means it was reported.
 - `UserTimeline` reads X's Posts tab; it does not promise replies. `UserReplies`
-  reads `from:<handle> filter:replies` from reverse-chronological Latest Search.
+  reads the profile Posts & Replies timeline, filtering to the target author's
+  replies and excluding other authors and reposts. Target-authored conversation
+  ancestors remain available for ingestion. Use `UserRepliesWithContinuity`
+  when backfilling: only its `ContinuityAnchorIDs` can establish chronological
+  overlap or checkpoint selection. These are standalone unpinned posts
+  and module items explicitly marked primary by X (`dispensable: false`).
+  Unknown module metadata never proves continuity. Its limit bounds
+  scanned entries, so an empty filtered page can still have a continuation
+  cursor. Follow that cursor during backfills. Old Latest Search cursors are
+  incompatible; discard them when upgrading and retain your deduplication IDs.
   The two streams have independent cursors and should be merged by tweet ID and
   `CreatedAt`.
 - If you already store the numeric X user ID, use `UserTimelineByID` or
