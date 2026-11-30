@@ -61,6 +61,60 @@ func (c *Client) ReadPost(ctx context.Context, ref string) (*TimelineTweet, erro
 	return result, err
 }
 
+// PostState is what one answer from X proves about a post.
+type PostState int
+
+const (
+	// PostUnknown is any answer that proves neither of the others, such as a
+	// partial or unfamiliar one.
+	PostUnknown PostState = iota
+	// PostVisible means X returned the post.
+	PostVisible
+	// PostAbsent means X answered for this exact ID with an explicit empty
+	// result. It does not say why: a deleted post, one hidden from this account
+	// and one that never existed can look alike.
+	PostAbsent
+)
+
+// PostObservation is one account's view of a post.
+type PostObservation struct {
+	State PostState
+	// Post is set only when State is PostVisible.
+	Post *TimelineTweet
+	// ReturnedIDs holds every post or user ID anywhere in the answer, so a
+	// caller can rule out an absence when a post shows up somewhere else.
+	ReturnedIDs []string
+}
+
+// ObservePost reads a post and says what the answer proves. Failed reads are
+// errors. Use it instead of matching ReadPost's error text.
+func (c *Client) ObservePost(ctx context.Context, ref string) (PostObservation, error) {
+	tweetID, err := ExtractTweetID(ref)
+	if err != nil {
+		return PostObservation{}, err
+	}
+	var result PostObservation
+	err = c.withAccount(ctx, func(ctx context.Context, api *xapi.Client) error {
+		seen, err := api.ObserveTweet(ctx, tweetID)
+		if err != nil {
+			return err
+		}
+		result.ReturnedIDs = seen.ReturnedIDs
+		switch seen.State {
+		case xapi.TweetVisible:
+			post := convertTimelineTweets([]xapi.Tweet{*seen.Tweet})[0]
+			result.State, result.Post = PostVisible, &post
+		case xapi.TweetAbsent:
+			result.State = PostAbsent
+		}
+		return nil
+	})
+	if err != nil {
+		return PostObservation{}, err
+	}
+	return result, nil
+}
+
 // UserTimeline returns X's Posts profile timeline. It does not promise replies;
 // poll UserReplies separately when replies are part of the monitored activity.
 // The terminal response page is never truncated, so Tweets may exceed Limit
