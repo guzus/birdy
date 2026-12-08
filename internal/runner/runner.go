@@ -23,6 +23,9 @@ type Result struct {
 	// the target user/tweet does not exist (or is suspended), so the same
 	// request fails on every account and must not be retried elsewhere.
 	NotFound bool
+	// AccountLocked reports that X refused the session as "temporarily
+	// locked". Only the native engine sets it.
+	AccountLocked bool
 }
 
 // Options carries optional knobs for a bird invocation. Mutually-

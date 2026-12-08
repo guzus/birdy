@@ -263,6 +263,11 @@ func (r *followingOverlapRunner) run(args []string) (string, string, error) {
 			return stdout, stderr, err
 		}
 	}
+	if res.AccountLocked {
+		if err := r.st.RecordLocked(account.Name); err != nil {
+			return stdout, stderr, err
+		}
+	}
 	if res.ExitCode != 0 {
 		return stdout, stderr, fmt.Errorf("bird exited with code %d", res.ExitCode)
 	}

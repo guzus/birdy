@@ -354,6 +354,11 @@ func handleAPICommand(inviteCode string) http.HandlerFunc {
 				persistenceWarnings = append(persistenceWarnings, fmt.Sprintf("failed to record rate-limit for %q: %v", account.Name, err))
 			}
 		}
+		if res.AccountLocked {
+			if err := st.RecordLocked(account.Name); err != nil {
+				persistenceWarnings = append(persistenceWarnings, fmt.Sprintf("failed to record lock for %q: %v", account.Name, err))
+			}
+		}
 		if err := st.Save(); err != nil {
 			persistenceWarnings = append(persistenceWarnings, fmt.Sprintf("failed to save account store: %v", err))
 		}

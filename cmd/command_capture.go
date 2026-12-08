@@ -116,7 +116,7 @@ func (route commandCapture) run(ctx context.Context, account *store.Account, arg
 	}
 	msg := err.Error()
 	errOut.WriteString(msg)
-	return runner.Result{ExitCode: commandExitCode(err), RateLimited: xapi.IsRateLimited(err), NotFound: runner.IsNotFoundMessage([]byte(msg))}, out.String(), errOut.String(), nil
+	return runner.Result{ExitCode: commandExitCode(err), RateLimited: xapi.IsRateLimited(err), NotFound: runner.IsNotFoundMessage([]byte(msg)), AccountLocked: xapi.IsAccountLocked(err)}, out.String(), errOut.String(), nil
 }
 
 func commandExitCode(err error) int {

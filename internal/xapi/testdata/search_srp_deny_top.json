@@ -1,0 +1,31 @@
+{
+  "data": {
+    "search_by_raw_query": {
+      "search_timeline": {}
+    }
+  },
+  "errors": [
+    {
+      "extensions": {
+        "kind": "Validation",
+        "name": "InvalidArgument",
+        "source": "Client"
+      },
+      "kind": "Validation",
+      "locations": [
+        {
+          "column": 7,
+          "line": 4
+        }
+      ],
+      "message": "InvalidArgument: ProductDisabled: Closed gate stopped execution of the pipeline (TopTabSrpDenySuspendedUsers)",
+      "name": "InvalidArgument",
+      "path": [
+        "search_by_raw_query",
+        "search_timeline",
+        "timeline"
+      ],
+      "source": "Client"
+    }
+  ]
+}

@@ -1,0 +1,2819 @@
+{
+  "data": {
+    "ai_trend_by_rest_id": {
+      "id": "QWlUcmVuZFJlc3VsdHM6MjEyOTg2MDIwNTQ4Nzc4ODMwMw==",
+      "rest_id": "2129860205487788303",
+      "result": {
+        "__typename": "AiTrend",
+        "cluster_posts_results": [
+          {
+            "id": "VHdlZXRSZXN1bHRzOjIxMjk3ODMwNDk5NTMxODYwOTg=",
+            "rest_id": "2129783049953186098",
+            "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "card": {
+                "__typename": "Card",
+                "id": "Q2FyZDpodHRwczovL3QuY28vSUEwVmE2SVkyUQ=="
+              },
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+                "user_results": {
+                  "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                  "result": {
+                    "__typename": "User",
+                    "avatar": {
+                      "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                    },
+                    "core": {
+                      "name": "Whole Mars Catalog",
+                      "screen_name": "wholemars"
+                    },
+                    "follow_request_sent": false,
+                    "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                    "identity_profile_labels_highlighted_label": {},
+                    "is_following": false,
+                    "location": {
+                      "location": "San Francisco + Los Angeles"
+                    },
+                    "parody_commentary_fan_label": "None",
+                    "pinned_items": {
+                      "tweet_ids_str": [
+                        "2130090343815340368"
+                      ]
+                    },
+                    "privacy": {
+                      "protected": false
+                    },
+                    "profile_bio": {
+                      "description": "🤖 🚗 🤖 🚕"
+                    },
+                    "profile_image_shape": "Circle",
+                    "relationship_counts": {
+                      "followers": 2231200,
+                      "following": 31347
+                    },
+                    "relationship_perspectives": {
+                      "blocking": false,
+                      "followed_by": false,
+                      "following": false,
+                      "muting": false
+                    },
+                    "rest_id": "1263491240336769026",
+                    "super_follow_eligible": true,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                      "tweets": 401921
+                    },
+                    "verification": {
+                      "is_blue_verified": true
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "bookmark_count": 987,
+                "favorite_count": 6702,
+                "quote_count": 105,
+                "reply_count": 312,
+                "retweet_count": 490
+              },
+              "details": {
+                "cashtag_entities": [],
+                "created_at_ms": 1796614823000,
+                "display_text_range": [
+                  0,
+                  105
+                ],
+                "full_text": "Chinese users, as usual, are giving us the most insane Tesla Self-Driving videos  https://t.co/IA0Va6IY2Q",
+                "hashtag_entities": [],
+                "smarttags": []
+              },
+              "edit_control": {
+                "__typename": "EditControlInitial",
+                "edit_tweet_ids": [
+                  "2129783049953186098"
+                ],
+                "editable_until_msecs": "1796618423000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+              },
+              "grok_annotations": {
+                "is_image_editable_by_grok": true
+              },
+              "id": "VHdlZXQ6MjEyOTc4MzA0OTk1MzE4NjA5OA==",
+              "legacy": {
+                "conversation_id_str": "2129783049953186098",
+                "entities": {
+                  "media": [
+                    {
+                      "expanded_url": "https://x.com/3_1_415926/status/2129387849992810944/video/1"
+                    }
+                  ]
+                },
+                "lang": "en",
+                "possibly_sensitive": false
+              },
+              "media_entities2": [
+                {
+                  "__typename": "ApiMediaEntity",
+                  "additional_media_info": {
+                    "monetizable": false
+                  },
+                  "allow_download_status": {
+                    "allow_download": true
+                  },
+                  "expanded_url": "https://x.com/3_1_415926/status/2129387849992810944/video/1",
+                  "ext_media_availability": {
+                    "status": "Available"
+                  },
+                  "ext_playlists": [],
+                  "id_str": "2129294183643107328",
+                  "indices": [
+                    82,
+                    105
+                  ],
+                  "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2129294183643107328/img/SPYK-xiSEDtJkqRT.jpg",
+                  "original_info": {
+                    "height": 1920,
+                    "width": 1080
+                  },
+                  "source_status_id_str": "2129387849992810944",
+                  "source_user_results": {
+                    "id": "VXNlclJlc3VsdHM6MTkyNDIwOTkzODk3MDMyOTA4OA==",
+                    "result": {
+                      "__typename": "User",
+                      "avatar": {
+                        "image_url": "https://pbs.twimg.com/profile_images/2120220349665284096/ixy-u1nW_normal.jpg"
+                      },
+                      "core": {
+                        "name": "十二",
+                        "screen_name": "3_1_415926"
+                      },
+                      "id": "VXNlcjoxOTI0MjA5OTM4OTcwMzI5MDg4",
+                      "identity_profile_labels_highlighted_label": {},
+                      "privacy": {
+                        "protected": false
+                      },
+                      "profile_image_shape": "Circle",
+                      "rest_id": "1924209938970329088",
+                      "super_followed_by": false,
+                      "verification": {
+                        "is_blue_verified": true
+                      }
+                    }
+                  },
+                  "type": "video",
+                  "video_info": {
+                    "duration_millis": 328566,
+                    "variants": [
+                      {
+                        "content_type": "application/x-mpegURL",
+                        "url": "https://video.twimg.com/amplify_video/2129294183643107328/pl/0XK_ZvxGdCl1mxVc.m3u8?tag=29&v=cfc"
+                      },
+                      {
+                        "bitrate": 632000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/320x568/j-SD1ds5I0m1vAFx.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 950000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/480x852/yNiYFQHuj-vyyfOK.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 2176000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/720x1280/cdbrg6eMTsQTXxzz.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 10368000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/1080x1920/6ZOyhz2Et-wGFLaP.mp4?tag=29"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "mention_entities": [],
+              "perspective": {
+                "favorited": false,
+                "retweeted": false
+              },
+              "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2129783049953186098",
+              "unmention_data": {
+                "id": "VW5tZW50aW9uczoKAAEdjoJmXRuRMg8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+                "count": "554030"
+              }
+            }
+          },
+          {
+            "id": "VHdlZXRSZXN1bHRzOjIxMjk4NDA0NzQyMjM3NzYyMjQ=",
+            "rest_id": "2129840474223776224",
+            "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+                "user_results": {
+                  "id": "VXNlclJlc3VsdHM6NDQxOTYzOTc=",
+                  "result": {
+                    "__typename": "User",
+                    "avatar": {
+                      "image_url": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg"
+                    },
+                    "core": {
+                      "name": "Elon Musk",
+                      "screen_name": "elonmusk"
+                    },
+                    "follow_request_sent": false,
+                    "id": "VXNlcjo0NDE5NjM5Nw==",
+                    "identity_profile_labels_highlighted_label": {
+                      "label": {
+                        "badge": {
+                          "url": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_bigger.jpg"
+                        },
+                        "description": "X",
+                        "url": {
+                          "url": "https://twitter.com/X"
+                        },
+                        "user_label_display_type": "Badge",
+                        "user_label_type": "BusinessLabel"
+                      }
+                    },
+                    "is_following": false,
+                    "location": {
+                      "location": ""
+                    },
+                    "parody_commentary_fan_label": "None",
+                    "pinned_items": {
+                      "tweet_ids_str": [
+                        "2125797463047258119"
+                      ]
+                    },
+                    "privacy": {
+                      "protected": false
+                    },
+                    "professional": {
+                      "id": "UHJvZmVzc2lvbmFsOjE2Nzk3Mjk0MzU0NDcyNzU1MjI=",
+                      "rest_id": "1679729435447275522"
+                    },
+                    "profile_bio": {
+                      "description": "https://t.co/ZdBx5WABYx"
+                    },
+                    "profile_image_shape": "Circle",
+                    "relationship_counts": {
+                      "followers": 239296914,
+                      "following": 1432
+                    },
+                    "relationship_perspectives": {
+                      "blocking": false,
+                      "followed_by": false,
+                      "following": false,
+                      "muting": false
+                    },
+                    "rest_id": "44196397",
+                    "super_follow_eligible": true,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                      "tweets": 113718
+                    },
+                    "verification": {
+                      "is_blue_verified": true
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "bookmark_count": 88,
+                "favorite_count": 4883,
+                "quote_count": 15,
+                "reply_count": 325,
+                "retweet_count": 158
+              },
+              "details": {
+                "cashtag_entities": [],
+                "created_at_ms": 1796628514000,
+                "display_text_range": [
+                  11,
+                  14
+                ],
+                "full_text": "@wholemars Wow",
+                "hashtag_entities": [],
+                "smarttags": []
+              },
+              "edit_control": {
+                "__typename": "EditControlInitial",
+                "edit_tweet_ids": [
+                  "2129840474223776224"
+                ],
+                "editable_until_msecs": "1796632114000",
+                "edits_remaining": "5",
+                "is_edit_eligible": false
+              },
+              "grok_annotations": {},
+              "id": "VHdlZXQ6MjEyOTg0MDQ3NDIyMzc3NjIyNA==",
+              "legacy": {
+                "conversation_id_str": "2129783049953186098",
+                "entities": {},
+                "lang": "und"
+              },
+              "media_entities2": [],
+              "mention_entities": [
+                {
+                  "id_str": "1263491240336769026",
+                  "indices": [
+                    0,
+                    10
+                  ],
+                  "screen_name": "wholemars"
+                }
+              ],
+              "perspective": {
+                "favorited": false,
+                "retweeted": false
+              },
+              "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+              },
+              "reply_to_results": {
+                "__typename": "TweetResults",
+                "id": "VHdlZXRSZXN1bHRzOjIxMjk3ODMwNDk5NTMxODYwOTg=",
+                "rest_id": "2129783049953186098"
+              },
+              "reply_to_user_results": {
+                "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                "rest_id": "1263491240336769026",
+                "result": {
+                  "__typename": "User",
+                  "core": {
+                    "screen_name": "wholemars"
+                  },
+                  "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                  "rest_id": "1263491240336769026"
+                }
+              },
+              "rest_id": "2129840474223776224",
+              "unmention_data": {
+                "id": "VW5tZW50aW9uczoKAAEdjoJmXRuRMg8AAgoAAAABEYjSlr0XQAIA"
+              },
+              "url_entities": [],
+              "views": {
+                "count": "182586"
+              }
+            }
+          },
+          {
+            "id": "VHdlZXRSZXN1bHRzOjIxMjk4NDA3MjA0NTQ0ODQzNjQ=",
+            "rest_id": "2129840720454484364",
+            "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+                "user_results": {
+                  "id": "VXNlclJlc3VsdHM6MjQzMDEzNDA5",
+                  "result": {
+                    "__typename": "User",
+                    "avatar": {
+                      "image_url": "https://pbs.twimg.com/profile_images/1837744842715082752/xH9vYixL_normal.jpg"
+                    },
+                    "core": {
+                      "name": "Sawyer Merritt",
+                      "screen_name": "SawyerMerritt"
+                    },
+                    "follow_request_sent": false,
+                    "id": "VXNlcjoyNDMwMTM0MDk=",
+                    "identity_profile_labels_highlighted_label": {},
+                    "is_following": false,
+                    "location": {
+                      "location": ""
+                    },
+                    "parody_commentary_fan_label": "None",
+                    "pinned_items": {},
+                    "privacy": {
+                      "protected": false
+                    },
+                    "profile_bio": {
+                      "description": "EVs/space/tech. Bringing you the latest news in a single, easy-to-read feed. $TSLA & $SPCX investor, Model Y owner."
+                    },
+                    "profile_image_shape": "Circle",
+                    "relationship_counts": {
+                      "followers": 1161970,
+                      "following": 509
+                    },
+                    "relationship_perspectives": {
+                      "blocking": false,
+                      "followed_by": false,
+                      "following": false,
+                      "muting": false
+                    },
+                    "rest_id": "243013409",
+                    "super_follow_eligible": true,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                      "tweets": 112218
+                    },
+                    "verification": {
+                      "is_blue_verified": true
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "bookmark_count": 43,
+                "favorite_count": 2891,
+                "quote_count": 48,
+                "reply_count": 212,
+                "retweet_count": 147
+              },
+              "details": {
+                "cashtag_entities": [],
+                "created_at_ms": 1796628572000,
+                "display_text_range": [
+                  0,
+                  77
+                ],
+                "full_text": "Tesla FSD V15.0.3 is now starting to roll out. Downloading on my Model Y now. https://t.co/z6LeRX44kG",
+                "hashtag_entities": [],
+                "smarttags": []
+              },
+              "edit_control": {
+                "__typename": "EditControlInitial",
+                "edit_tweet_ids": [
+                  "2129840720454484364"
+                ],
+                "editable_until_msecs": "1796632172000",
+                "edits_remaining": "5",
+                "is_edit_eligible": false
+              },
+              "grok_annotations": {
+                "is_image_editable_by_grok": false
+              },
+              "id": "VHdlZXQ6MjEyOTg0MDcyMDQ1NDQ4NDM2NA==",
+              "legacy": {
+                "conversation_id_str": "2129840720454484364",
+                "entities": {
+                  "media": [
+                    {
+                      "expanded_url": "https://x.com/SawyerMerritt/status/2129840720454484364/photo/1"
+                    }
+                  ]
+                },
+                "lang": "en",
+                "possibly_sensitive": false
+              },
+              "media_entities2": [
+                {
+                  "__typename": "ApiMediaEntity",
+                  "expanded_url": "https://x.com/SawyerMerritt/status/2129840720454484364/photo/1",
+                  "ext_media_availability": {
+                    "status": "Available"
+                  },
+                  "ext_playlists": [],
+                  "features": {},
+                  "id_str": "2129840715815424000",
+                  "indices": [
+                    78,
+                    101
+                  ],
+                  "media_url_https": "https://pbs.twimg.com/media/HY622L5XkAAtRhv.jpg",
+                  "original_info": {
+                    "height": 2058,
+                    "width": 1320
+                  },
+                  "type": "photo"
+                }
+              ],
+              "mention_entities": [],
+              "perspective": {
+                "favorited": false,
+                "retweeted": false
+              },
+              "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2129840720454484364",
+              "unmention_data": {
+                "id": "VW5tZW50aW9uczoKAAEdjrbZ0toBjA8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+                "count": "156138"
+              }
+            }
+          },
+          {
+            "id": "VHdlZXRSZXN1bHRzOjIxMzAxNjg5MDUxODgzNzY5MDQ=",
+            "rest_id": "2130168905188376904",
+            "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+                "user_results": {
+                  "id": "VXNlclJlc3VsdHM6NDQxOTYzOTc=",
+                  "result": {
+                    "__typename": "User",
+                    "avatar": {
+                      "image_url": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg"
+                    },
+                    "core": {
+                      "name": "Elon Musk",
+                      "screen_name": "elonmusk"
+                    },
+                    "follow_request_sent": false,
+                    "id": "VXNlcjo0NDE5NjM5Nw==",
+                    "identity_profile_labels_highlighted_label": {
+                      "label": {
+                        "badge": {
+                          "url": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_bigger.jpg"
+                        },
+                        "description": "X",
+                        "url": {
+                          "url": "https://twitter.com/X"
+                        },
+                        "user_label_display_type": "Badge",
+                        "user_label_type": "BusinessLabel"
+                      }
+                    },
+                    "is_following": false,
+                    "location": {
+                      "location": ""
+                    },
+                    "parody_commentary_fan_label": "None",
+                    "pinned_items": {
+                      "tweet_ids_str": [
+                        "2125797463047258119"
+                      ]
+                    },
+                    "privacy": {
+                      "protected": false
+                    },
+                    "professional": {
+                      "id": "UHJvZmVzc2lvbmFsOjE2Nzk3Mjk0MzU0NDcyNzU1MjI=",
+                      "rest_id": "1679729435447275522"
+                    },
+                    "profile_bio": {
+                      "description": "https://t.co/ZdBx5WABYx"
+                    },
+                    "profile_image_shape": "Circle",
+                    "relationship_counts": {
+                      "followers": 239296914,
+                      "following": 1432
+                    },
+                    "relationship_perspectives": {
+                      "blocking": false,
+                      "followed_by": false,
+                      "following": false,
+                      "muting": false
+                    },
+                    "rest_id": "44196397",
+                    "super_follow_eligible": true,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                      "tweets": 113718
+                    },
+                    "verification": {
+                      "is_blue_verified": true
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "bookmark_count": 507,
+                "favorite_count": 8346,
+                "quote_count": 124,
+                "reply_count": 942,
+                "retweet_count": 862
+              },
+              "details": {
+                "cashtag_entities": [],
+                "created_at_ms": 1796706818000,
+                "display_text_range": [
+                  0,
+                  61
+                ],
+                "full_text": "People don’t understand just how sentient Teslas are becoming",
+                "hashtag_entities": [],
+                "smarttags": []
+              },
+              "edit_control": {
+                "__typename": "EditControlInitial",
+                "edit_tweet_ids": [
+                  "2130168905188376904"
+                ],
+                "editable_until_msecs": "1796710418000",
+                "edits_remaining": "5",
+                "is_edit_eligible": true
+              },
+              "grok_annotations": {
+                "is_image_editable_by_grok": true
+              },
+              "id": "VHdlZXQ6MjEzMDE2ODkwNTE4ODM3NjkwNA==",
+              "legacy": {
+                "conversation_id_str": "2130168905188376904",
+                "entities": {},
+                "lang": "en",
+                "quoted_status_permalink": {
+                  "expanded": "https://twitter.com/wholemars/status/2130067518987612212"
+                }
+              },
+              "media_entities2": [],
+              "mention_entities": [],
+              "perspective": {
+                "favorited": false,
+                "retweeted": false
+              },
+              "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+              },
+              "quoted_tweet_results": {
+                "__typename": "TweetResults",
+                "id": "VHdlZXRSZXN1bHRzOjIxMzAwNjc1MTg5ODc2MTIyMTI=",
+                "rest_id": "2130067518987612212",
+                "result": {
+                  "__isTweetResult": "Tweet",
+                  "__typename": "Tweet",
+                  "cashtag_attachments": [],
+                  "core": {
+                    "user_results": {
+                      "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                      "result": {
+                        "__typename": "User",
+                        "avatar": {
+                          "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                        },
+                        "core": {
+                          "name": "Whole Mars Catalog",
+                          "screen_name": "wholemars"
+                        },
+                        "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                        "identity_profile_labels_highlighted_label": {},
+                        "location": {
+                          "location": "San Francisco + Los Angeles"
+                        },
+                        "parody_commentary_fan_label": "None",
+                        "privacy": {
+                          "protected": false
+                        },
+                        "profile_bio": {
+                          "description": "🤖 🚗 🤖 🚕"
+                        },
+                        "profile_image_shape": "Circle",
+                        "relationship_counts": {
+                          "followers": 2231200,
+                          "following": 31347
+                        },
+                        "relationship_perspectives": {
+                          "followed_by": false,
+                          "following": false
+                        },
+                        "rest_id": "1263491240336769026",
+                        "super_follow_eligible": true,
+                        "super_followed_by": false,
+                        "super_following": false,
+                        "tweet_counts": {
+                          "tweets": 401921
+                        },
+                        "verification": {
+                          "is_blue_verified": true
+                        }
+                      }
+                    }
+                  },
+                  "counts": {
+                    "favorite_count": 2605,
+                    "quote_count": 52,
+                    "reply_count": 104,
+                    "retweet_count": 179
+                  },
+                  "details": {
+                    "cashtag_entities": [],
+                    "created_at_ms": 1796682645000,
+                    "display_text_range": [
+                      0,
+                      236
+                    ],
+                    "full_text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation. https://t.co/85y1ksNQq5",
+                    "hashtag_entities": [],
+                    "smarttags": []
+                  },
+                  "edit_control": {
+                    "__typename": "EditControlEdit",
+                    "edit_control_initial": {
+                      "edit_tweet_ids": [
+                        "2130062346819457077",
+                        "2130067518987612212"
+                      ]
+                    }
+                  },
+                  "grok_annotations": {
+                    "is_image_editable_by_grok": true
+                  },
+                  "id": "VHdlZXQ6MjEzMDA2NzUxODk4NzYxMjIxMg==",
+                  "legacy": {
+                    "entities": {
+                      "media": [
+                        {
+                          "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1"
+                        }
+                      ]
+                    },
+                    "lang": "en",
+                    "possibly_sensitive": false
+                  },
+                  "media_entities2": [
+                    {
+                      "__typename": "ApiMediaEntity",
+                      "additional_media_info": {
+                        "monetizable": false
+                      },
+                      "allow_download_status": {
+                        "allow_download": true
+                      },
+                      "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1",
+                      "ext_media_availability": {
+                        "status": "Available"
+                      },
+                      "ext_playlists": [],
+                      "id_str": "2130062203500032000",
+                      "indices": [
+                        237,
+                        260
+                      ],
+                      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130062203500032000/img/h_VPhp6AFJxiCPdx.jpg",
+                      "original_info": {
+                        "height": 2160,
+                        "width": 3840
+                      },
+                      "type": "video",
+                      "video_info": {
+                        "duration_millis": 38633,
+                        "variants": [
+                          {
+                            "content_type": "application/x-mpegURL",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/pl/UjoO3yykNWlcIkFq.m3u8?tag=29"
+                          },
+                          {
+                            "bitrate": 256000,
+                            "content_type": "video/mp4",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/480x270/efY_fb4LzfmOV33C.mp4?tag=29"
+                          },
+                          {
+                            "bitrate": 832000,
+                            "content_type": "video/mp4",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/640x360/fQw8D6evbjTZfEbT.mp4?tag=29"
+                          },
+                          {
+                            "bitrate": 2176000,
+                            "content_type": "video/mp4",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1280x720/QRe2hOr9ElhmoevZ.mp4?tag=29"
+                          },
+                          {
+                            "bitrate": 10368000,
+                            "content_type": "video/mp4",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1920x1080/_TRfU7XAuZ0Rzo_s.mp4?tag=29"
+                          },
+                          {
+                            "bitrate": 25128000,
+                            "content_type": "video/mp4",
+                            "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/3840x2160/_Qsz4r5-vO91jgv5.mp4?tag=29"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "mention_entities": [],
+                  "note_tweet": {
+                    "is_expandable": false,
+                    "note_tweet_results": {
+                      "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTMwMDY3NTE4ODk5NTA3MjAx",
+                      "result": {
+                        "__typename": "NoteTweet",
+                        "entity_set": {
+                          "hashtags": [],
+                          "smarttags": [],
+                          "symbols": [],
+                          "timestamps": [],
+                          "urls": [],
+                          "user_mentions": []
+                        },
+                        "id": "Tm90ZVR3ZWV0OjIxMzAwNjc1MTg4OTk1MDcyMDE=",
+                        "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation."
+                      }
+                    }
+                  },
+                  "rest_id": "2130067518987612212",
+                  "unmention_data": {
+                    "id": "VW5tZW50aW9uczoKAAEdj4UfeNqwNA8AAgoAAAAAAA=="
+                  },
+                  "url_entities": [],
+                  "views": {
+                    "count": "708045"
+                  }
+                }
+              },
+              "rest_id": "2130168905188376904",
+              "unmention_data": {
+                "id": "VW5tZW50aW9uczoKAAEdj+FVSVYBSA8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+                "count": "966742"
+              }
+            }
+          },
+          {
+            "id": "VHdlZXRSZXN1bHRzOjIxMzAwNjc1MTg5ODc2MTIyMTI=",
+            "rest_id": "2130067518987612212",
+            "result": {
+              "__isTweetResult": "Tweet",
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+                "user_results": {
+                  "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                  "result": {
+                    "__typename": "User",
+                    "avatar": {
+                      "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                    },
+                    "core": {
+                      "name": "Whole Mars Catalog",
+                      "screen_name": "wholemars"
+                    },
+                    "follow_request_sent": false,
+                    "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                    "identity_profile_labels_highlighted_label": {},
+                    "is_following": false,
+                    "location": {
+                      "location": "San Francisco + Los Angeles"
+                    },
+                    "parody_commentary_fan_label": "None",
+                    "pinned_items": {
+                      "tweet_ids_str": [
+                        "2130090343815340368"
+                      ]
+                    },
+                    "privacy": {
+                      "protected": false
+                    },
+                    "profile_bio": {
+                      "description": "🤖 🚗 🤖 🚕"
+                    },
+                    "profile_image_shape": "Circle",
+                    "relationship_counts": {
+                      "followers": 2231200,
+                      "following": 31347
+                    },
+                    "relationship_perspectives": {
+                      "blocking": false,
+                      "followed_by": false,
+                      "following": false,
+                      "muting": false
+                    },
+                    "rest_id": "1263491240336769026",
+                    "super_follow_eligible": true,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                      "tweets": 401921
+                    },
+                    "verification": {
+                      "is_blue_verified": true
+                    }
+                  }
+                }
+              },
+              "counts": {
+                "bookmark_count": 242,
+                "favorite_count": 2605,
+                "quote_count": 52,
+                "reply_count": 104,
+                "retweet_count": 179
+              },
+              "details": {
+                "cashtag_entities": [],
+                "created_at_ms": 1796682645000,
+                "display_text_range": [
+                  0,
+                  236
+                ],
+                "full_text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation. https://t.co/85y1ksNQq5",
+                "hashtag_entities": [],
+                "smarttags": []
+              },
+              "edit_control": {
+                "__typename": "EditControlEdit",
+                "edit_control_initial": {
+                  "edit_tweet_ids": [
+                    "2130062346819457077",
+                    "2130067518987612212"
+                  ],
+                  "editable_until_msecs": "1796685012000",
+                  "edits_remaining": "4",
+                  "is_edit_eligible": true
+                }
+              },
+              "grok_annotations": {
+                "is_image_editable_by_grok": true
+              },
+              "id": "VHdlZXQ6MjEzMDA2NzUxODk4NzYxMjIxMg==",
+              "legacy": {
+                "conversation_id_str": "2130067518987612212",
+                "entities": {
+                  "media": [
+                    {
+                      "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1"
+                    }
+                  ]
+                },
+                "lang": "en",
+                "possibly_sensitive": false
+              },
+              "media_entities2": [
+                {
+                  "__typename": "ApiMediaEntity",
+                  "additional_media_info": {
+                    "monetizable": false
+                  },
+                  "allow_download_status": {
+                    "allow_download": true
+                  },
+                  "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1",
+                  "ext_media_availability": {
+                    "status": "Available"
+                  },
+                  "ext_playlists": [],
+                  "id_str": "2130062203500032000",
+                  "indices": [
+                    237,
+                    260
+                  ],
+                  "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130062203500032000/img/h_VPhp6AFJxiCPdx.jpg",
+                  "original_info": {
+                    "height": 2160,
+                    "width": 3840
+                  },
+                  "type": "video",
+                  "video_info": {
+                    "duration_millis": 38633,
+                    "variants": [
+                      {
+                        "content_type": "application/x-mpegURL",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/pl/UjoO3yykNWlcIkFq.m3u8?tag=29"
+                      },
+                      {
+                        "bitrate": 256000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/480x270/efY_fb4LzfmOV33C.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 832000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/640x360/fQw8D6evbjTZfEbT.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 2176000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1280x720/QRe2hOr9ElhmoevZ.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 10368000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1920x1080/_TRfU7XAuZ0Rzo_s.mp4?tag=29"
+                      },
+                      {
+                        "bitrate": 25128000,
+                        "content_type": "video/mp4",
+                        "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/3840x2160/_Qsz4r5-vO91jgv5.mp4?tag=29"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "mention_entities": [],
+              "note_tweet": {
+                "is_expandable": false,
+                "note_tweet_results": {
+                  "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTMwMDY3NTE4ODk5NTA3MjAx",
+                  "result": {
+                    "__typename": "NoteTweet",
+                    "entity_set": {
+                      "hashtags": [],
+                      "smarttags": [],
+                      "symbols": [],
+                      "timestamps": [],
+                      "urls": [],
+                      "user_mentions": []
+                    },
+                    "id": "Tm90ZVR3ZWV0OjIxMzAwNjc1MTg4OTk1MDcyMDE=",
+                    "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation."
+                  }
+                }
+              },
+              "perspective": {
+                "favorited": false,
+                "retweeted": false
+              },
+              "previous_counts": {
+                "bookmark_count": 6,
+                "favorite_count": 122,
+                "quote_count": 2,
+                "reply_count": 20,
+                "retweet_count": 6
+              },
+              "quick_promote_eligibility": {
+                "eligibility": "IneligibleNotVerified"
+              },
+              "rest_id": "2130067518987612212",
+              "unmention_data": {
+                "id": "VW5tZW50aW9uczoKAAEdj4UfeNqwNA8AAgoAAAAAAA=="
+              },
+              "url_entities": [],
+              "views": {
+                "count": "708045"
+              }
+            }
+          }
+        ],
+        "core": {
+          "category": "News",
+          "created_at_ms": 1796633218534,
+          "keywords": [],
+          "name": "Tesla's Full Self-Driving 15.0.3 Tackles Steep Mountain Roads in China",
+          "summary": "The new 15.0.3 update, rolling out via software version 2026.38.6.13 to eligible Model Ys with AI4 hardware, boosts the end-to-end driving network with a vision encoder trained on millions of internet videos. It cuts critical interventions by 25 times, adds Tesla Reality View for overhead planning visuals, and improves detection of signs, animals, potholes, and more, plus smarter parking and route choices. Early users praise its handling of intersections, parking lots, and highways, though some note minor issues like occasional phantom braking during rollout."
+        },
+        "id": "QWlUcmVuZDoyMTI5ODYwMjA1NDg3Nzg4MzAz",
+        "page": {
+          "article": {
+            "article_text": {
+              "text": "The new 15.0.3 update, rolling out via software version 2026.38.6.13 to eligible Model Ys with AI4 hardware, boosts the end-to-end driving network with a vision encoder trained on millions of internet videos. It cuts critical interventions by 25 times, adds Tesla Reality View for overhead planning visuals, and improves detection of signs, animals, potholes, and more, plus smarter parking and route choices. Early users praise its handling of intersections, parking lots, and highways, though some note minor issues like occasional phantom braking during rollout."
+            },
+            "title": "Tesla's Full Self-Driving 15.0.3 Tackles Steep Mountain Roads in China"
+          },
+          "disclaimer": "This story is a summary of posts on X and may evolve over time. Grok can make mistakes, verify its outputs.",
+          "last_updated_at_ms": 1796707260706,
+          "post_timelines": [
+            {
+              "label": "Top",
+              "post_timeline": {
+                "id": "VGltZWxpbmU6CgCaHY7IkolXEQ8A",
+                "timeline": {
+                  "id": "TrendTimelineProduct-Timeline",
+                  "instructions": [
+                    {
+                      "__typename": "TimelineClearCache"
+                    },
+                    {
+                      "__typename": "TimelineTerminateTimeline",
+                      "direction": "Top"
+                    },
+                    {
+                      "__typename": "TimelineAddEntries",
+                      "entries": [
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineItem",
+                            "client_event_info": {
+                              "component": "trend_timeline",
+                              "element": "tweet"
+                            },
+                            "content": {
+                              "__isTimelineTimelineItemContent": "TimelineTweet",
+                              "__typename": "TimelineTweet",
+                              "display_type": "Tweet",
+                              "tweet_results": {
+                                "id": "VHdlZXRSZXN1bHRzOjIxMzAxNjg5MDUxODgzNzY5MDQ=",
+                                "rest_id": "2130168905188376904",
+                                "result": {
+                                  "__isTweetResult": "Tweet",
+                                  "__typename": "Tweet",
+                                  "cashtag_attachments": [],
+                                  "conversation_muted": false,
+                                  "core": {
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6NDQxOTYzOTc=",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Elon Musk",
+                                          "screen_name": "elonmusk"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjo0NDE5NjM5Nw==",
+                                        "identity_profile_labels_highlighted_label": {
+                                          "label": {
+                                            "badge": {
+                                              "url": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_bigger.jpg"
+                                            },
+                                            "description": "X",
+                                            "url": {
+                                              "url": "https://twitter.com/X"
+                                            },
+                                            "user_label_display_type": "Badge",
+                                            "user_label_type": "BusinessLabel"
+                                          }
+                                        },
+                                        "is_following": false,
+                                        "location": {
+                                          "location": ""
+                                        },
+                                        "parody_commentary_fan_label": "None",
+                                        "pinned_items": {
+                                          "tweet_ids_str": [
+                                            "2125797463047258119"
+                                          ]
+                                        },
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "professional": {
+                                          "id": "UHJvZmVzc2lvbmFsOjE2Nzk3Mjk0MzU0NDcyNzU1MjI=",
+                                          "rest_id": "1679729435447275522"
+                                        },
+                                        "profile_bio": {
+                                          "description": "https://t.co/ZdBx5WABYx"
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_counts": {
+                                          "followers": 239296914,
+                                          "following": 1432
+                                        },
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "44196397",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "tweet_counts": {
+                                          "tweets": 113718
+                                        },
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "counts": {
+                                    "bookmark_count": 507,
+                                    "favorite_count": 8346,
+                                    "quote_count": 124,
+                                    "reply_count": 942,
+                                    "retweet_count": 862
+                                  },
+                                  "details": {
+                                    "cashtag_entities": [],
+                                    "created_at_ms": 1796706818000,
+                                    "display_text_range": [
+                                      0,
+                                      61
+                                    ],
+                                    "full_text": "People don’t understand just how sentient Teslas are becoming",
+                                    "hashtag_entities": [],
+                                    "smarttags": []
+                                  },
+                                  "edit_control": {
+                                    "__typename": "EditControlInitial",
+                                    "edit_tweet_ids": [
+                                      "2130168905188376904"
+                                    ],
+                                    "editable_until_msecs": "1796710418000",
+                                    "edits_remaining": "5",
+                                    "is_edit_eligible": true
+                                  },
+                                  "grok_annotations": {
+                                    "is_image_editable_by_grok": true
+                                  },
+                                  "id": "VHdlZXQ6MjEzMDE2ODkwNTE4ODM3NjkwNA==",
+                                  "legacy": {
+                                    "conversation_id_str": "2130168905188376904",
+                                    "entities": {},
+                                    "lang": "en",
+                                    "quoted_status_permalink": {
+                                      "expanded": "https://twitter.com/wholemars/status/2130067518987612212"
+                                    }
+                                  },
+                                  "media_entities2": [],
+                                  "mention_entities": [],
+                                  "perspective": {
+                                    "favorited": false,
+                                    "retweeted": false
+                                  },
+                                  "quick_promote_eligibility": {
+                                    "eligibility": "IneligibleNotVerified"
+                                  },
+                                  "quoted_tweet_results": {
+                                    "__typename": "TweetResults",
+                                    "id": "VHdlZXRSZXN1bHRzOjIxMzAwNjc1MTg5ODc2MTIyMTI=",
+                                    "rest_id": "2130067518987612212",
+                                    "result": {
+                                      "__isTweetResult": "Tweet",
+                                      "__typename": "Tweet",
+                                      "cashtag_attachments": [],
+                                      "core": {
+                                        "user_results": {
+                                          "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                          "result": {
+                                            "__typename": "User",
+                                            "avatar": {
+                                              "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                            },
+                                            "core": {
+                                              "name": "Whole Mars Catalog",
+                                              "screen_name": "wholemars"
+                                            },
+                                            "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                            "identity_profile_labels_highlighted_label": {},
+                                            "location": {
+                                              "location": "San Francisco + Los Angeles"
+                                            },
+                                            "parody_commentary_fan_label": "None",
+                                            "privacy": {
+                                              "protected": false
+                                            },
+                                            "profile_bio": {
+                                              "description": "🤖 🚗 🤖 🚕"
+                                            },
+                                            "profile_image_shape": "Circle",
+                                            "relationship_counts": {
+                                              "followers": 2231200,
+                                              "following": 31347
+                                            },
+                                            "relationship_perspectives": {
+                                              "followed_by": false,
+                                              "following": false
+                                            },
+                                            "rest_id": "1263491240336769026",
+                                            "super_follow_eligible": true,
+                                            "super_followed_by": false,
+                                            "super_following": false,
+                                            "tweet_counts": {
+                                              "tweets": 401921
+                                            },
+                                            "verification": {
+                                              "is_blue_verified": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "counts": {
+                                        "favorite_count": 2605,
+                                        "quote_count": 52,
+                                        "reply_count": 104,
+                                        "retweet_count": 179
+                                      },
+                                      "details": {
+                                        "cashtag_entities": [],
+                                        "created_at_ms": 1796682645000,
+                                        "display_text_range": [
+                                          0,
+                                          236
+                                        ],
+                                        "full_text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation. https://t.co/85y1ksNQq5",
+                                        "hashtag_entities": [],
+                                        "smarttags": []
+                                      },
+                                      "edit_control": {
+                                        "__typename": "EditControlEdit",
+                                        "edit_control_initial": {
+                                          "edit_tweet_ids": [
+                                            "2130062346819457077",
+                                            "2130067518987612212"
+                                          ]
+                                        }
+                                      },
+                                      "grok_annotations": {
+                                        "is_image_editable_by_grok": true
+                                      },
+                                      "id": "VHdlZXQ6MjEzMDA2NzUxODk4NzYxMjIxMg==",
+                                      "legacy": {
+                                        "entities": {
+                                          "media": [
+                                            {
+                                              "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1"
+                                            }
+                                          ]
+                                        },
+                                        "lang": "en",
+                                        "possibly_sensitive": false
+                                      },
+                                      "media_entities2": [
+                                        {
+                                          "__typename": "ApiMediaEntity",
+                                          "additional_media_info": {
+                                            "monetizable": false
+                                          },
+                                          "allow_download_status": {
+                                            "allow_download": true
+                                          },
+                                          "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1",
+                                          "ext_media_availability": {
+                                            "status": "Available"
+                                          },
+                                          "ext_playlists": [],
+                                          "id_str": "2130062203500032000",
+                                          "indices": [
+                                            237,
+                                            260
+                                          ],
+                                          "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130062203500032000/img/h_VPhp6AFJxiCPdx.jpg",
+                                          "original_info": {
+                                            "height": 2160,
+                                            "width": 3840
+                                          },
+                                          "type": "video",
+                                          "video_info": {
+                                            "duration_millis": 38633,
+                                            "variants": [
+                                              {
+                                                "content_type": "application/x-mpegURL",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/pl/UjoO3yykNWlcIkFq.m3u8?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 256000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/480x270/efY_fb4LzfmOV33C.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 832000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/640x360/fQw8D6evbjTZfEbT.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 2176000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1280x720/QRe2hOr9ElhmoevZ.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 10368000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1920x1080/_TRfU7XAuZ0Rzo_s.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 25128000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/3840x2160/_Qsz4r5-vO91jgv5.mp4?tag=29"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "mention_entities": [],
+                                      "note_tweet": {
+                                        "is_expandable": false,
+                                        "note_tweet_results": {
+                                          "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTMwMDY3NTE4ODk5NTA3MjAx",
+                                          "result": {
+                                            "__typename": "NoteTweet",
+                                            "entity_set": {
+                                              "hashtags": [],
+                                              "smarttags": [],
+                                              "symbols": [],
+                                              "timestamps": [],
+                                              "urls": [],
+                                              "user_mentions": []
+                                            },
+                                            "id": "Tm90ZVR3ZWV0OjIxMzAwNjc1MTg4OTk1MDcyMDE=",
+                                            "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation."
+                                          }
+                                        }
+                                      },
+                                      "rest_id": "2130067518987612212",
+                                      "unmention_data": {
+                                        "id": "VW5tZW50aW9uczoKAAEdj4UfeNqwNA8AAgoAAAAAAA=="
+                                      },
+                                      "url_entities": [],
+                                      "views": {
+                                        "count": "708045"
+                                      }
+                                    }
+                                  },
+                                  "rest_id": "2130168905188376904",
+                                  "unmention_data": {
+                                    "id": "VW5tZW50aW9uczoKAAEdj+FVSVYBSA8AAgoAAAAAAA=="
+                                  },
+                                  "url_entities": [],
+                                  "views": {
+                                    "count": "966742"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "entry_id": "tweet-2130168905188376904",
+                          "sort_index": "2130202398461788160"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineItem",
+                            "client_event_info": {
+                              "component": "trend_timeline",
+                              "element": "tweet"
+                            },
+                            "content": {
+                              "__isTimelineTimelineItemContent": "TimelineTweet",
+                              "__typename": "TimelineTweet",
+                              "display_type": "Tweet",
+                              "tweet_results": {
+                                "id": "VHdlZXRSZXN1bHRzOjIxMzAwOTM0Nzg4NzMwNDMzODc=",
+                                "rest_id": "2130093478873043387",
+                                "result": {
+                                  "__isTweetResult": "Tweet",
+                                  "__typename": "Tweet",
+                                  "card": {
+                                    "__typename": "Card",
+                                    "id": "Q2FyZDpodHRwczovL3QuY28vQk9BaE5KOTY0SA=="
+                                  },
+                                  "cashtag_attachments": [],
+                                  "conversation_muted": false,
+                                  "core": {
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Whole Mars Catalog",
+                                          "screen_name": "wholemars"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_following": false,
+                                        "location": {
+                                          "location": "San Francisco + Los Angeles"
+                                        },
+                                        "parody_commentary_fan_label": "None",
+                                        "pinned_items": {
+                                          "tweet_ids_str": [
+                                            "2130090343815340368"
+                                          ]
+                                        },
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": "🤖 🚗 🤖 🚕"
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_counts": {
+                                          "followers": 2231200,
+                                          "following": 31347
+                                        },
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "1263491240336769026",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "tweet_counts": {
+                                          "tweets": 401921
+                                        },
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "counts": {
+                                    "bookmark_count": 296,
+                                    "favorite_count": 5037,
+                                    "quote_count": 37,
+                                    "reply_count": 219,
+                                    "retweet_count": 508
+                                  },
+                                  "details": {
+                                    "cashtag_entities": [],
+                                    "created_at_ms": 1796688835000,
+                                    "display_text_range": [
+                                      0,
+                                      238
+                                    ],
+                                    "full_text": "I’m seeing a lot of people outside the Tesla bubble experiencing Robotaxi and FSD (Supervised) for the first time. \n\nNever seen anything like this before in 8 years of covering Tesla. Autonomy is going mainstream.  https://t.co/BOAhNJ964H",
+                                    "hashtag_entities": [],
+                                    "smarttags": []
+                                  },
+                                  "edit_control": {
+                                    "__typename": "EditControlInitial",
+                                    "edit_tweet_ids": [
+                                      "2130093478873043387"
+                                    ],
+                                    "editable_until_msecs": "1796692435000",
+                                    "edits_remaining": "5",
+                                    "is_edit_eligible": true
+                                  },
+                                  "grok_annotations": {
+                                    "is_image_editable_by_grok": true
+                                  },
+                                  "id": "VHdlZXQ6MjEzMDA5MzQ3ODg3MzA0MzM4Nw==",
+                                  "legacy": {
+                                    "conversation_id_str": "2130093478873043387",
+                                    "entities": {
+                                      "media": [
+                                        {
+                                          "expanded_url": "https://x.com/exzacklyright/status/2130056520226451735/video/1"
+                                        }
+                                      ]
+                                    },
+                                    "lang": "en",
+                                    "possibly_sensitive": false
+                                  },
+                                  "media_entities2": [
+                                    {
+                                      "__typename": "ApiMediaEntity",
+                                      "additional_media_info": {
+                                        "monetizable": false
+                                      },
+                                      "allow_download_status": {
+                                        "allow_download": true
+                                      },
+                                      "expanded_url": "https://x.com/exzacklyright/status/2130056520226451735/video/1",
+                                      "ext_media_availability": {
+                                        "status": "Available"
+                                      },
+                                      "ext_playlists": [],
+                                      "id_str": "2130056236007862273",
+                                      "indices": [
+                                        215,
+                                        238
+                                      ],
+                                      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130056236007862273/img/FwLvQcA1E92V1FYN.jpg",
+                                      "original_info": {
+                                        "height": 1444,
+                                        "width": 1080
+                                      },
+                                      "source_status_id_str": "2130056520226451735",
+                                      "source_user_results": {
+                                        "id": "VXNlclJlc3VsdHM6NjgzODI3NTI=",
+                                        "result": {
+                                          "__typename": "User",
+                                          "avatar": {
+                                            "image_url": "https://pbs.twimg.com/profile_images/2007186360978026500/rP4KhRPD_normal.jpg"
+                                          },
+                                          "core": {
+                                            "name": "ʞɔɐz",
+                                            "screen_name": "exzacklyright"
+                                          },
+                                          "id": "VXNlcjo2ODM4Mjc1Mg==",
+                                          "identity_profile_labels_highlighted_label": {},
+                                          "privacy": {
+                                            "protected": false
+                                          },
+                                          "profile_image_shape": "Circle",
+                                          "rest_id": "68382752",
+                                          "super_followed_by": false,
+                                          "verification": {
+                                            "is_blue_verified": true
+                                          }
+                                        }
+                                      },
+                                      "type": "video",
+                                      "video_info": {
+                                        "duration_millis": 60257,
+                                        "variants": [
+                                          {
+                                            "content_type": "application/x-mpegURL",
+                                            "url": "https://video.twimg.com/amplify_video/2130056236007862273/pl/4R-FxMrqdrifhhZS.m3u8?tag=29&v=789"
+                                          },
+                                          {
+                                            "bitrate": 632000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/320x426/ciSa3FIpuxlSAy3z.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 950000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/480x640/QmqoFIBF4QKdT20A.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 2176000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/720x962/Q_k2xFf0liERhC2D.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 10368000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/1080x1444/JsS7P7pubFFcAzcK.mp4?tag=29"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "mention_entities": [],
+                                  "perspective": {
+                                    "favorited": false,
+                                    "retweeted": false
+                                  },
+                                  "quick_promote_eligibility": {
+                                    "eligibility": "IneligibleNotVerified"
+                                  },
+                                  "rest_id": "2130093478873043387",
+                                  "unmention_data": {
+                                    "id": "VW5tZW50aW9uczoKAAEdj5y7upqRuw8AAgoAAAAAAA=="
+                                  },
+                                  "url_entities": [],
+                                  "views": {
+                                    "count": "476986"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "entry_id": "tweet-2130093478873043387",
+                          "sort_index": "2130202398461788159"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineModule",
+                            "client_event_info": {
+                              "component": "acccount"
+                            },
+                            "display_type": "Vertical",
+                            "header": {
+                              "text": "Relevant people"
+                            },
+                            "items": [
+                              {
+                                "entry_id": "trends-accounts-2130202398461788164-user-44196397",
+                                "item": {
+                                  "__typename": "TimelineTimelineItem",
+                                  "client_event_info": {
+                                    "component": "acccount",
+                                    "element": "user"
+                                  },
+                                  "content": {
+                                    "__isTimelineTimelineItemContent": "TimelineUser",
+                                    "__typename": "TimelineUser",
+                                    "user_display_type": "User",
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6NDQxOTYzOTc=",
+                                      "rest_id": "44196397",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Elon Musk",
+                                          "screen_name": "elonmusk"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjo0NDE5NjM5Nw==",
+                                        "identity_profile_labels_highlighted_label": {
+                                          "label": {
+                                            "badge": {
+                                              "url": "https://pbs.twimg.com/profile_images/1955359038532653056/OSHY3ewP_bigger.jpg"
+                                            },
+                                            "description": "X",
+                                            "url": {
+                                              "url": "https://twitter.com/X"
+                                            },
+                                            "user_label_display_type": "Badge",
+                                            "user_label_type": "BusinessLabel"
+                                          }
+                                        },
+                                        "is_followed_by": false,
+                                        "is_following": false,
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": "https://t.co/ZdBx5WABYx",
+                                          "entities": {
+                                            "description": {
+                                              "urls": [
+                                                {
+                                                  "display_url": "Terafab.AI",
+                                                  "expanded_url": "http://Terafab.AI",
+                                                  "indices": [
+                                                    0,
+                                                    23
+                                                  ],
+                                                  "url": "https://t.co/ZdBx5WABYx"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "44196397",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "entry_id": "trends-accounts-2130202398461788164-user-1263491240336769026",
+                                "item": {
+                                  "__typename": "TimelineTimelineItem",
+                                  "client_event_info": {
+                                    "component": "acccount",
+                                    "element": "user"
+                                  },
+                                  "content": {
+                                    "__isTimelineTimelineItemContent": "TimelineUser",
+                                    "__typename": "TimelineUser",
+                                    "user_display_type": "User",
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                      "rest_id": "1263491240336769026",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Whole Mars Catalog",
+                                          "screen_name": "wholemars"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_followed_by": false,
+                                        "is_following": false,
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": "🤖 🚗 🤖 🚕",
+                                          "entities": {
+                                            "description": {}
+                                          }
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "1263491240336769026",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "entry_id": "trends-accounts-2130202398461788164-user-243013409",
+                                "item": {
+                                  "__typename": "TimelineTimelineItem",
+                                  "client_event_info": {
+                                    "component": "acccount",
+                                    "element": "user"
+                                  },
+                                  "content": {
+                                    "__isTimelineTimelineItemContent": "TimelineUser",
+                                    "__typename": "TimelineUser",
+                                    "user_display_type": "User",
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MjQzMDEzNDA5",
+                                      "rest_id": "243013409",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/1837744842715082752/xH9vYixL_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Sawyer Merritt",
+                                          "screen_name": "SawyerMerritt"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoyNDMwMTM0MDk=",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_followed_by": false,
+                                        "is_following": false,
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": "EVs/space/tech. Bringing you the latest news in a single, easy-to-read feed. $TSLA & $SPCX investor, Model Y owner.",
+                                          "entities": {
+                                            "description": {
+                                              "symbols": [
+                                                {
+                                                  "indices": [
+                                                    77,
+                                                    82
+                                                  ],
+                                                  "text": "TSLA"
+                                                },
+                                                {
+                                                  "indices": [
+                                                    85,
+                                                    90
+                                                  ],
+                                                  "text": "SPCX"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "243013409",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "entry_id": "trends-accounts-2130202398461788164",
+                          "sort_index": "2130202398461788156"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineItem",
+                            "client_event_info": {
+                              "component": "trend_timeline",
+                              "element": "tweet"
+                            },
+                            "content": {
+                              "__isTimelineTimelineItemContent": "TimelineTweet",
+                              "__typename": "TimelineTweet",
+                              "display_type": "Tweet",
+                              "tweet_results": {
+                                "id": "VHdlZXRSZXN1bHRzOjIxMjk3ODMwNDk5NTMxODYwOTg=",
+                                "rest_id": "2129783049953186098",
+                                "result": {
+                                  "__isTweetResult": "Tweet",
+                                  "__typename": "Tweet",
+                                  "card": {
+                                    "__typename": "Card",
+                                    "id": "Q2FyZDpodHRwczovL3QuY28vSUEwVmE2SVkyUQ=="
+                                  },
+                                  "cashtag_attachments": [],
+                                  "conversation_muted": false,
+                                  "core": {
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "Whole Mars Catalog",
+                                          "screen_name": "wholemars"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_following": false,
+                                        "location": {
+                                          "location": "San Francisco + Los Angeles"
+                                        },
+                                        "parody_commentary_fan_label": "None",
+                                        "pinned_items": {
+                                          "tweet_ids_str": [
+                                            "2130090343815340368"
+                                          ]
+                                        },
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": "🤖 🚗 🤖 🚕"
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_counts": {
+                                          "followers": 2231200,
+                                          "following": 31347
+                                        },
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "1263491240336769026",
+                                        "super_follow_eligible": true,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "tweet_counts": {
+                                          "tweets": 401921
+                                        },
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "counts": {
+                                    "bookmark_count": 987,
+                                    "favorite_count": 6702,
+                                    "quote_count": 105,
+                                    "reply_count": 312,
+                                    "retweet_count": 490
+                                  },
+                                  "details": {
+                                    "cashtag_entities": [],
+                                    "created_at_ms": 1796614823000,
+                                    "display_text_range": [
+                                      0,
+                                      105
+                                    ],
+                                    "full_text": "Chinese users, as usual, are giving us the most insane Tesla Self-Driving videos  https://t.co/IA0Va6IY2Q",
+                                    "hashtag_entities": [],
+                                    "smarttags": []
+                                  },
+                                  "edit_control": {
+                                    "__typename": "EditControlInitial",
+                                    "edit_tweet_ids": [
+                                      "2129783049953186098"
+                                    ],
+                                    "editable_until_msecs": "1796618423000",
+                                    "edits_remaining": "5",
+                                    "is_edit_eligible": true
+                                  },
+                                  "grok_annotations": {
+                                    "is_image_editable_by_grok": true
+                                  },
+                                  "id": "VHdlZXQ6MjEyOTc4MzA0OTk1MzE4NjA5OA==",
+                                  "legacy": {
+                                    "conversation_id_str": "2129783049953186098",
+                                    "entities": {
+                                      "media": [
+                                        {
+                                          "expanded_url": "https://x.com/3_1_415926/status/2129387849992810944/video/1"
+                                        }
+                                      ]
+                                    },
+                                    "lang": "en",
+                                    "possibly_sensitive": false
+                                  },
+                                  "media_entities2": [
+                                    {
+                                      "__typename": "ApiMediaEntity",
+                                      "additional_media_info": {
+                                        "monetizable": false
+                                      },
+                                      "allow_download_status": {
+                                        "allow_download": true
+                                      },
+                                      "expanded_url": "https://x.com/3_1_415926/status/2129387849992810944/video/1",
+                                      "ext_media_availability": {
+                                        "status": "Available"
+                                      },
+                                      "ext_playlists": [],
+                                      "id_str": "2129294183643107328",
+                                      "indices": [
+                                        82,
+                                        105
+                                      ],
+                                      "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2129294183643107328/img/SPYK-xiSEDtJkqRT.jpg",
+                                      "original_info": {
+                                        "height": 1920,
+                                        "width": 1080
+                                      },
+                                      "source_status_id_str": "2129387849992810944",
+                                      "source_user_results": {
+                                        "id": "VXNlclJlc3VsdHM6MTkyNDIwOTkzODk3MDMyOTA4OA==",
+                                        "result": {
+                                          "__typename": "User",
+                                          "avatar": {
+                                            "image_url": "https://pbs.twimg.com/profile_images/2120220349665284096/ixy-u1nW_normal.jpg"
+                                          },
+                                          "core": {
+                                            "name": "十二",
+                                            "screen_name": "3_1_415926"
+                                          },
+                                          "id": "VXNlcjoxOTI0MjA5OTM4OTcwMzI5MDg4",
+                                          "identity_profile_labels_highlighted_label": {},
+                                          "privacy": {
+                                            "protected": false
+                                          },
+                                          "profile_image_shape": "Circle",
+                                          "rest_id": "1924209938970329088",
+                                          "super_followed_by": false,
+                                          "verification": {
+                                            "is_blue_verified": true
+                                          }
+                                        }
+                                      },
+                                      "type": "video",
+                                      "video_info": {
+                                        "duration_millis": 328566,
+                                        "variants": [
+                                          {
+                                            "content_type": "application/x-mpegURL",
+                                            "url": "https://video.twimg.com/amplify_video/2129294183643107328/pl/0XK_ZvxGdCl1mxVc.m3u8?tag=29&v=cfc"
+                                          },
+                                          {
+                                            "bitrate": 632000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/320x568/j-SD1ds5I0m1vAFx.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 950000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/480x852/yNiYFQHuj-vyyfOK.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 2176000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/720x1280/cdbrg6eMTsQTXxzz.mp4?tag=29"
+                                          },
+                                          {
+                                            "bitrate": 10368000,
+                                            "content_type": "video/mp4",
+                                            "url": "https://video.twimg.com/amplify_video/2129294183643107328/vid/avc1/1080x1920/6ZOyhz2Et-wGFLaP.mp4?tag=29"
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "mention_entities": [],
+                                  "perspective": {
+                                    "favorited": false,
+                                    "retweeted": false
+                                  },
+                                  "quick_promote_eligibility": {
+                                    "eligibility": "IneligibleNotVerified"
+                                  },
+                                  "rest_id": "2129783049953186098",
+                                  "unmention_data": {
+                                    "id": "VW5tZW50aW9uczoKAAEdjoJmXRuRMg8AAgoAAAAAAA=="
+                                  },
+                                  "url_entities": [],
+                                  "views": {
+                                    "count": "554030"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "entry_id": "tweet-2129783049953186098",
+                          "sort_index": "2130202398461788155"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineCursor",
+                            "cursor_type": "Top",
+                            "value": "DAADDAABCgABHY_hVUlWAUgKAAIdjo3C29vR5QAIAAIAAAABCAADAAAAAAgABAAAAAAKAAUdj__LjAAnEAoABh2P_8uL_9jwCwAHAAAA6EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCTWRqbjJ1M3R0UmhSMk9nbVpkRzVFeUhZOHJ2dS9Xc09zZGo1cGdnQnRBb1IyUGZnNTFXbUY3SFk4dExTWmFzYzhkajlNWFZkdHdPaDJPamNMYjI5SGxIWStGSDNqYXNEUWRqOG5TREZvUUt4MlA0VlZKVmdGSUhZK2N1N3Fha2JzZGo4OXNLRmJ4TVIyT1ludWYydkd2SFk4cFNhd2FVRkFkanJhZ2ZsdVI0QjJPdDhQRm03RkdIWTYyMmRMYUFZd2RqK3JGbnhwd29nPT0AAA"
+                          },
+                          "entry_id": "cursor-top-9223372036854775807",
+                          "sort_index": "9223372036854775807"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineCursor",
+                            "cursor_type": "Bottom",
+                            "value": "DAADDAABCgABHY_hVUlWAUgKAAIdjo3C29vR5QAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdj__LjAAnEAoABh2P_8uL_9jwCwAHAAAA6EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCTWRqbjJ1M3R0UmhSMk9nbVpkRzVFeUhZOHJ2dS9Xc09zZGo1cGdnQnRBb1IyUGZnNTFXbUY3SFk4dExTWmFzYzhkajlNWFZkdHdPaDJPamNMYjI5SGxIWStGSDNqYXNEUWRqOG5TREZvUUt4MlA0VlZKVmdGSUhZK2N1N3Fha2JzZGo4OXNLRmJ4TVIyT1ludWYydkd2SFk4cFNhd2FVRkFkanJhZ2ZsdVI0QjJPdDhQRm03RkdIWTYyMmRMYUFZd2RqK3JGbnhwd29nPT0AAA"
+                          },
+                          "entry_id": "cursor-bottom-0",
+                          "sort_index": "0"
+                        }
+                      ]
+                    }
+                  ],
+                  "metadata": {}
+                }
+              }
+            },
+            {
+              "label": "Latest",
+              "post_timeline": {
+                "id": "VGltZWxpbmU6CgCeHY7IkolXEQ8A",
+                "timeline": {
+                  "id": "",
+                  "instructions": [
+                    {
+                      "__typename": "TimelineAddEntries",
+                      "entries": [
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineItem",
+                            "content": {
+                              "__isTimelineTimelineItemContent": "TimelineTweet",
+                              "__typename": "TimelineTweet",
+                              "display_type": "Tweet",
+                              "tweet_results": {
+                                "id": "VHdlZXRSZXN1bHRzOjIxMzAyMDE2MTYzNDcyMzA1NzU=",
+                                "rest_id": "2130201616347230575",
+                                "result": {
+                                  "__isTweetResult": "Tweet",
+                                  "__typename": "Tweet",
+                                  "cashtag_attachments": [],
+                                  "conversation_muted": false,
+                                  "core": {
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MTE3OTg1NzU0",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/2093179513001615360/cY0C8ZLA_normal.jpg"
+                                        },
+                                        "core": {
+                                          "name": "MAKROLANIUM7",
+                                          "screen_name": "MAKROLANIUM7"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoxMTc5ODU3NTQ=",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_following": false,
+                                        "location": {
+                                          "location": "Berlin, Deutschland"
+                                        },
+                                        "parody_commentary_fan_label": "None",
+                                        "pinned_items": {
+                                          "tweet_ids_str": [
+                                            "2128021913708470356"
+                                          ]
+                                        },
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "professional": {
+                                          "id": "UHJvZmVzc2lvbmFsOjE0NTgyNDEwOTk5MzIyNDE5MjA=",
+                                          "rest_id": "1458241099932241920"
+                                        },
+                                        "profile_bio": {
+                                          "description": "Artist | Photography 📸 | Drawing 🎨 | Music & Vocals 🎶 since age 12 | Anime & Manga | OG Gamer | Former Esports Player | Radio Host | Designer"
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_counts": {
+                                          "followers": 1012,
+                                          "following": 52
+                                        },
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "117985754",
+                                        "super_follow_eligible": false,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "tweet_counts": {
+                                          "tweets": 5499
+                                        },
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "counts": {
+                                    "bookmark_count": 0,
+                                    "favorite_count": 0,
+                                    "quote_count": 0,
+                                    "reply_count": 0,
+                                    "retweet_count": 0
+                                  },
+                                  "details": {
+                                    "cashtag_entities": [],
+                                    "created_at_ms": 1796714617000,
+                                    "display_text_range": [
+                                      0,
+                                      224
+                                    ],
+                                    "full_text": "Das gibt so extreme Cyberpunk Vibes. \n\nRichtig nice wenn es sowas auch in Deutschland geben sollte würde ich mir tatsächlich einen kaufen sogar und sekundär Taxi fahren lassen vollautomatisiert um nebenbei Geld zu verdienen.",
+                                    "hashtag_entities": [],
+                                    "smarttags": []
+                                  },
+                                  "edit_control": {
+                                    "__typename": "EditControlInitial",
+                                    "edit_tweet_ids": [
+                                      "2130201616347230575"
+                                    ],
+                                    "editable_until_msecs": "1796718217000",
+                                    "edits_remaining": "5",
+                                    "is_edit_eligible": true
+                                  },
+                                  "grok_annotations": {},
+                                  "id": "VHdlZXQ6MjEzMDIwMTYxNjM0NzIzMDU3NQ==",
+                                  "legacy": {
+                                    "conversation_id_str": "2130201616347230575",
+                                    "entities": {},
+                                    "lang": "de",
+                                    "quoted_status_permalink": {
+                                      "expanded": "https://twitter.com/wholemars/status/2130093478873043387"
+                                    }
+                                  },
+                                  "media_entities2": [],
+                                  "mention_entities": [],
+                                  "perspective": {
+                                    "favorited": false,
+                                    "retweeted": false
+                                  },
+                                  "quick_promote_eligibility": {
+                                    "eligibility": "IneligibleNotVerified"
+                                  },
+                                  "quoted_tweet_results": {
+                                    "__typename": "TweetResults",
+                                    "id": "VHdlZXRSZXN1bHRzOjIxMzAwOTM0Nzg4NzMwNDMzODc=",
+                                    "rest_id": "2130093478873043387",
+                                    "result": {
+                                      "__isTweetResult": "Tweet",
+                                      "__typename": "Tweet",
+                                      "card": {
+                                        "id": "Q2FyZDpodHRwczovL3QuY28vQk9BaE5KOTY0SA=="
+                                      },
+                                      "cashtag_attachments": [],
+                                      "core": {
+                                        "user_results": {
+                                          "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                          "result": {
+                                            "__typename": "User",
+                                            "avatar": {
+                                              "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                            },
+                                            "core": {
+                                              "name": "Whole Mars Catalog",
+                                              "screen_name": "wholemars"
+                                            },
+                                            "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                            "identity_profile_labels_highlighted_label": {},
+                                            "location": {
+                                              "location": "San Francisco + Los Angeles"
+                                            },
+                                            "parody_commentary_fan_label": "None",
+                                            "privacy": {
+                                              "protected": false
+                                            },
+                                            "profile_bio": {
+                                              "description": "🤖 🚗 🤖 🚕"
+                                            },
+                                            "profile_image_shape": "Circle",
+                                            "relationship_counts": {
+                                              "followers": 2231200,
+                                              "following": 31347
+                                            },
+                                            "relationship_perspectives": {
+                                              "followed_by": false,
+                                              "following": false
+                                            },
+                                            "rest_id": "1263491240336769026",
+                                            "super_follow_eligible": true,
+                                            "super_followed_by": false,
+                                            "super_following": false,
+                                            "tweet_counts": {
+                                              "tweets": 401921
+                                            },
+                                            "verification": {
+                                              "is_blue_verified": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "counts": {
+                                        "favorite_count": 5037,
+                                        "quote_count": 37,
+                                        "reply_count": 219,
+                                        "retweet_count": 508
+                                      },
+                                      "details": {
+                                        "cashtag_entities": [],
+                                        "created_at_ms": 1796688835000,
+                                        "display_text_range": [
+                                          0,
+                                          238
+                                        ],
+                                        "full_text": "I’m seeing a lot of people outside the Tesla bubble experiencing Robotaxi and FSD (Supervised) for the first time. \n\nNever seen anything like this before in 8 years of covering Tesla. Autonomy is going mainstream.  https://t.co/BOAhNJ964H",
+                                        "hashtag_entities": [],
+                                        "smarttags": []
+                                      },
+                                      "edit_control": {
+                                        "__typename": "EditControlInitial",
+                                        "edit_tweet_ids": [
+                                          "2130093478873043387"
+                                        ]
+                                      },
+                                      "grok_annotations": {
+                                        "is_image_editable_by_grok": true
+                                      },
+                                      "id": "VHdlZXQ6MjEzMDA5MzQ3ODg3MzA0MzM4Nw==",
+                                      "legacy": {
+                                        "entities": {
+                                          "media": [
+                                            {
+                                              "expanded_url": "https://x.com/exzacklyright/status/2130056520226451735/video/1"
+                                            }
+                                          ]
+                                        },
+                                        "lang": "en",
+                                        "possibly_sensitive": false
+                                      },
+                                      "media_entities2": [
+                                        {
+                                          "__typename": "ApiMediaEntity",
+                                          "additional_media_info": {
+                                            "monetizable": false
+                                          },
+                                          "allow_download_status": {
+                                            "allow_download": true
+                                          },
+                                          "expanded_url": "https://x.com/exzacklyright/status/2130056520226451735/video/1",
+                                          "ext_media_availability": {
+                                            "status": "Available"
+                                          },
+                                          "ext_playlists": [],
+                                          "id_str": "2130056236007862273",
+                                          "indices": [
+                                            215,
+                                            238
+                                          ],
+                                          "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130056236007862273/img/FwLvQcA1E92V1FYN.jpg",
+                                          "original_info": {
+                                            "height": 1444,
+                                            "width": 1080
+                                          },
+                                          "source_status_id_str": "2130056520226451735",
+                                          "source_user_results": {
+                                            "id": "VXNlclJlc3VsdHM6NjgzODI3NTI=",
+                                            "result": {
+                                              "__typename": "User",
+                                              "avatar": {
+                                                "image_url": "https://pbs.twimg.com/profile_images/2007186360978026500/rP4KhRPD_normal.jpg"
+                                              },
+                                              "core": {
+                                                "name": "ʞɔɐz",
+                                                "screen_name": "exzacklyright"
+                                              },
+                                              "id": "VXNlcjo2ODM4Mjc1Mg==",
+                                              "identity_profile_labels_highlighted_label": {},
+                                              "privacy": {
+                                                "protected": false
+                                              },
+                                              "profile_image_shape": "Circle",
+                                              "rest_id": "68382752",
+                                              "super_followed_by": false,
+                                              "verification": {
+                                                "is_blue_verified": true
+                                              }
+                                            }
+                                          },
+                                          "type": "video",
+                                          "video_info": {
+                                            "duration_millis": 60257,
+                                            "variants": [
+                                              {
+                                                "content_type": "application/x-mpegURL",
+                                                "url": "https://video.twimg.com/amplify_video/2130056236007862273/pl/4R-FxMrqdrifhhZS.m3u8?tag=29&v=789"
+                                              },
+                                              {
+                                                "bitrate": 632000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/320x426/ciSa3FIpuxlSAy3z.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 950000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/480x640/QmqoFIBF4QKdT20A.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 2176000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/720x962/Q_k2xFf0liERhC2D.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 10368000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130056236007862273/vid/avc1/1080x1444/JsS7P7pubFFcAzcK.mp4?tag=29"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "mention_entities": [],
+                                      "rest_id": "2130093478873043387",
+                                      "unmention_data": {
+                                        "id": "VW5tZW50aW9uczoKAAEdj5y7upqRuw8AAgoAAAAAAA=="
+                                      },
+                                      "url_entities": [],
+                                      "views": {
+                                        "count": "476986"
+                                      }
+                                    }
+                                  },
+                                  "rest_id": "2130201616347230575",
+                                  "unmention_data": {
+                                    "id": "VW5tZW50aW9uczoKAAEdj/8Vclbxbw8AAgoAAAAAAA=="
+                                  },
+                                  "url_entities": [],
+                                  "views": {
+                                    "count": "3"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "entry_id": "tweet-2130201616347230575",
+                          "sort_index": "2130201616347230575"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineItem",
+                            "content": {
+                              "__isTimelineTimelineItemContent": "TimelineTweet",
+                              "__typename": "TimelineTweet",
+                              "display_type": "Tweet",
+                              "tweet_results": {
+                                "id": "VHdlZXRSZXN1bHRzOjIxMzAyMDE1MTAyNzc3MDU4NjQ=",
+                                "rest_id": "2130201510277705864",
+                                "result": {
+                                  "__isTweetResult": "Tweet",
+                                  "__typename": "Tweet",
+                                  "cashtag_attachments": [],
+                                  "conversation_muted": false,
+                                  "core": {
+                                    "user_results": {
+                                      "id": "VXNlclJlc3VsdHM6MTUxOTMzMDQ0NTg1NDQ1Mzc2Mg==",
+                                      "result": {
+                                        "__typename": "User",
+                                        "avatar": {
+                                          "image_url": "https://pbs.twimg.com/profile_images/1519330553010475014/KHcyE0___normal.png"
+                                        },
+                                        "core": {
+                                          "name": "ThatsAfact",
+                                          "screen_name": "MelissaTetreau4"
+                                        },
+                                        "follow_request_sent": false,
+                                        "id": "VXNlcjoxNTE5MzMwNDQ1ODU0NDUzNzYy",
+                                        "identity_profile_labels_highlighted_label": {},
+                                        "is_following": false,
+                                        "location": {
+                                          "location": ""
+                                        },
+                                        "parody_commentary_fan_label": "None",
+                                        "pinned_items": {},
+                                        "privacy": {
+                                          "protected": false
+                                        },
+                                        "profile_bio": {
+                                          "description": ""
+                                        },
+                                        "profile_image_shape": "Circle",
+                                        "relationship_counts": {
+                                          "followers": 82,
+                                          "following": 945
+                                        },
+                                        "relationship_perspectives": {
+                                          "blocking": false,
+                                          "followed_by": false,
+                                          "following": false,
+                                          "muting": false
+                                        },
+                                        "rest_id": "1519330445854453762",
+                                        "super_follow_eligible": false,
+                                        "super_followed_by": false,
+                                        "super_following": false,
+                                        "tweet_counts": {
+                                          "tweets": 1606
+                                        },
+                                        "verification": {
+                                          "is_blue_verified": true
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "counts": {
+                                    "bookmark_count": 0,
+                                    "favorite_count": 0,
+                                    "quote_count": 0,
+                                    "reply_count": 0,
+                                    "retweet_count": 0
+                                  },
+                                  "details": {
+                                    "cashtag_entities": [],
+                                    "created_at_ms": 1796714591000,
+                                    "display_text_range": [
+                                      0,
+                                      31
+                                    ],
+                                    "full_text": "This is going to be so amazing.",
+                                    "hashtag_entities": [],
+                                    "smarttags": []
+                                  },
+                                  "edit_control": {
+                                    "__typename": "EditControlInitial",
+                                    "edit_tweet_ids": [
+                                      "2130201510277705864"
+                                    ],
+                                    "editable_until_msecs": "1796718191000",
+                                    "edits_remaining": "5",
+                                    "is_edit_eligible": true
+                                  },
+                                  "grok_annotations": {},
+                                  "id": "VHdlZXQ6MjEzMDIwMTUxMDI3NzcwNTg2NA==",
+                                  "legacy": {
+                                    "conversation_id_str": "2130201510277705864",
+                                    "entities": {},
+                                    "lang": "en",
+                                    "quoted_status_permalink": {
+                                      "expanded": "https://twitter.com/wholemars/status/2130067518987612212"
+                                    }
+                                  },
+                                  "media_entities2": [],
+                                  "mention_entities": [],
+                                  "perspective": {
+                                    "favorited": false,
+                                    "retweeted": false
+                                  },
+                                  "quick_promote_eligibility": {
+                                    "eligibility": "IneligibleNotVerified"
+                                  },
+                                  "quoted_tweet_results": {
+                                    "__typename": "TweetResults",
+                                    "id": "VHdlZXRSZXN1bHRzOjIxMzAwNjc1MTg5ODc2MTIyMTI=",
+                                    "rest_id": "2130067518987612212",
+                                    "result": {
+                                      "__isTweetResult": "Tweet",
+                                      "__typename": "Tweet",
+                                      "cashtag_attachments": [],
+                                      "core": {
+                                        "user_results": {
+                                          "id": "VXNlclJlc3VsdHM6MTI2MzQ5MTI0MDMzNjc2OTAyNg==",
+                                          "result": {
+                                            "__typename": "User",
+                                            "avatar": {
+                                              "image_url": "https://pbs.twimg.com/profile_images/2100121110960553984/UWLjAKcu_normal.jpg"
+                                            },
+                                            "core": {
+                                              "name": "Whole Mars Catalog",
+                                              "screen_name": "wholemars"
+                                            },
+                                            "id": "VXNlcjoxMjYzNDkxMjQwMzM2NzY5MDI2",
+                                            "identity_profile_labels_highlighted_label": {},
+                                            "location": {
+                                              "location": "San Francisco + Los Angeles"
+                                            },
+                                            "parody_commentary_fan_label": "None",
+                                            "privacy": {
+                                              "protected": false
+                                            },
+                                            "profile_bio": {
+                                              "description": "🤖 🚗 🤖 🚕"
+                                            },
+                                            "profile_image_shape": "Circle",
+                                            "relationship_counts": {
+                                              "followers": 2231200,
+                                              "following": 31347
+                                            },
+                                            "relationship_perspectives": {
+                                              "followed_by": false,
+                                              "following": false
+                                            },
+                                            "rest_id": "1263491240336769026",
+                                            "super_follow_eligible": true,
+                                            "super_followed_by": false,
+                                            "super_following": false,
+                                            "tweet_counts": {
+                                              "tweets": 401921
+                                            },
+                                            "verification": {
+                                              "is_blue_verified": true
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "counts": {
+                                        "favorite_count": 2605,
+                                        "quote_count": 52,
+                                        "reply_count": 104,
+                                        "retweet_count": 179
+                                      },
+                                      "details": {
+                                        "cashtag_entities": [],
+                                        "created_at_ms": 1796682645000,
+                                        "display_text_range": [
+                                          0,
+                                          236
+                                        ],
+                                        "full_text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation. https://t.co/85y1ksNQq5",
+                                        "hashtag_entities": [],
+                                        "smarttags": []
+                                      },
+                                      "edit_control": {
+                                        "__typename": "EditControlEdit",
+                                        "edit_control_initial": {
+                                          "edit_tweet_ids": [
+                                            "2130062346819457077",
+                                            "2130067518987612212"
+                                          ]
+                                        }
+                                      },
+                                      "grok_annotations": {
+                                        "is_image_editable_by_grok": true
+                                      },
+                                      "id": "VHdlZXQ6MjEzMDA2NzUxODk4NzYxMjIxMg==",
+                                      "legacy": {
+                                        "entities": {
+                                          "media": [
+                                            {
+                                              "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1"
+                                            }
+                                          ]
+                                        },
+                                        "lang": "en",
+                                        "possibly_sensitive": false
+                                      },
+                                      "media_entities2": [
+                                        {
+                                          "__typename": "ApiMediaEntity",
+                                          "additional_media_info": {
+                                            "monetizable": false
+                                          },
+                                          "allow_download_status": {
+                                            "allow_download": true
+                                          },
+                                          "expanded_url": "https://x.com/wholemars/status/2130067518987612212/video/1",
+                                          "ext_media_availability": {
+                                            "status": "Available"
+                                          },
+                                          "ext_playlists": [],
+                                          "id_str": "2130062203500032000",
+                                          "indices": [
+                                            237,
+                                            260
+                                          ],
+                                          "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/2130062203500032000/img/h_VPhp6AFJxiCPdx.jpg",
+                                          "original_info": {
+                                            "height": 2160,
+                                            "width": 3840
+                                          },
+                                          "type": "video",
+                                          "video_info": {
+                                            "duration_millis": 38633,
+                                            "variants": [
+                                              {
+                                                "content_type": "application/x-mpegURL",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/pl/UjoO3yykNWlcIkFq.m3u8?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 256000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/480x270/efY_fb4LzfmOV33C.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 832000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/640x360/fQw8D6evbjTZfEbT.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 2176000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1280x720/QRe2hOr9ElhmoevZ.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 10368000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/1920x1080/_TRfU7XAuZ0Rzo_s.mp4?tag=29"
+                                              },
+                                              {
+                                                "bitrate": 25128000,
+                                                "content_type": "video/mp4",
+                                                "url": "https://video.twimg.com/amplify_video/2130062203500032000/vid/avc1/3840x2160/_Qsz4r5-vO91jgv5.mp4?tag=29"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ],
+                                      "mention_entities": [],
+                                      "note_tweet": {
+                                        "is_expandable": false,
+                                        "note_tweet_results": {
+                                          "id": "Tm90ZVR3ZWV0UmVzdWx0czoyMTMwMDY3NTE4ODk5NTA3MjAx",
+                                          "result": {
+                                            "__typename": "NoteTweet",
+                                            "entity_set": {
+                                              "hashtags": [],
+                                              "smarttags": [],
+                                              "symbols": [],
+                                              "timestamps": [],
+                                              "urls": [],
+                                              "user_mentions": []
+                                            },
+                                            "id": "Tm90ZVR3ZWV0OjIxMzAwNjc1MTg4OTk1MDcyMDE=",
+                                            "text": "Tesla Self-Driving 15.0.3 entered a completely full parking lot, but saw someone leaving the store.\n\n... So it waited for them, and took their spot after they pulled out. So cool. 14 would get stuck driving in circles in this situation."
+                                          }
+                                        }
+                                      },
+                                      "rest_id": "2130067518987612212",
+                                      "unmention_data": {
+                                        "id": "VW5tZW50aW9uczoKAAEdj4UfeNqwNA8AAgoAAAAAAA=="
+                                      },
+                                      "url_entities": [],
+                                      "views": {
+                                        "count": "708045"
+                                      }
+                                    }
+                                  },
+                                  "rest_id": "2130201510277705864",
+                                  "unmention_data": {
+                                    "id": "VW5tZW50aW9uczoKAAEdj/78wBpwiA8AAgoAAAAAAA=="
+                                  },
+                                  "url_entities": [],
+                                  "views": {}
+                                }
+                              }
+                            }
+                          },
+                          "entry_id": "tweet-2130201510277705864",
+                          "sort_index": "2130201510277705864"
+                        },
+                        {
+                          "content": {
+                            "__typename": "TimelineTimelineCursor",
+                            "cursor_type": "Bottom",
+                            "value": "{\"continue\":{\"trendId\":\"2129860205487788303\",\"limit\":20,\"lastPostId\":\"2130198203425562637\"}}"
+                          },
+                          "entry_id": "cursor-bottom",
+                          "sort_index": "0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "post_count": "18261",
+        "related_stories": [
+          {
+            "trend_results": {
+              "id": "QWlUcmVuZFJlc3VsdHM6MjEyOTg2MDIwNTQ4Nzc4ODMwMw==",
+              "result": {
+                "__typename": "AiTrend",
+                "core": {
+                  "category": "News",
+                  "name": "Tesla's Full Self-Driving 15.0.3 Tackles Steep Mountain Roads in China"
+                },
+                "id": "QWlUcmVuZDoyMTI5ODYwMjA1NDg3Nzg4MzAz",
+                "post_count": "18261",
+                "rest_id": "2129860205487788303"
+              }
+            }
+          }
+        ],
+        "thumbnail": {
+          "original_img_height": 1583,
+          "original_img_url": "https://pbs.twimg.com/media/HY630lma8AAEpsc.jpg?name=orig",
+          "original_img_width": 1206
+        }
+      }
+    }
+  }
+}

@@ -249,3 +249,51 @@ func TestPickReportsWhenEveryAccountIsDisabled(t *testing.T) {
 		t.Errorf("error should name the fix, got %v", err)
 	}
 }
+
+// X's "temporarily locked" is only cleared by the owner logging in, so every
+// strategy has to pass over the account instead of offering it again.
+func TestPickSkipsLockedAccounts(t *testing.T) {
+	accounts := []store.Account{
+		{Name: "locked", LockedAt: time.Now().Add(-time.Minute)},
+		{Name: "open", UseCount: 50, LastUsed: time.Now()},
+	}
+	for _, strategy := range []Strategy{RoundRobin, LeastRecentlyUsed, LeastUsed, Random, QuotaAware} {
+		for i := 0; i < 10; i++ {
+			got, err := Pick(accounts, strategy, "open")
+			if err != nil {
+				t.Fatalf("%s: %v", strategy, err)
+			}
+			if got.Name == "locked" {
+				t.Fatalf("%s picked a locked account", strategy)
+			}
+		}
+	}
+}
+
+func TestPickReturnsToAnAccountAfterLockRecheck(t *testing.T) {
+	accounts := []store.Account{
+		{Name: "was-locked", LockedAt: time.Now().Add(-LockRecheck - time.Minute)},
+		{Name: "open", UseCount: 50},
+	}
+	got, err := Pick(accounts, LeastUsed, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Name != "was-locked" {
+		t.Errorf("picked %q; a lock older than LockRecheck must not keep an account out", got.Name)
+	}
+}
+
+// With nothing else to offer, the locked account is still returned: the
+// command then fails with X's answer naming it, not with "no accounts".
+func TestPickFallsBackWhenEveryAccountIsLocked(t *testing.T) {
+	now := time.Now()
+	accounts := []store.Account{{Name: "a", LockedAt: now}, {Name: "b", LockedAt: now, Disabled: true}}
+	got, err := Pick(accounts, RoundRobin, "")
+	if err != nil {
+		t.Fatalf("Pick: %v", err)
+	}
+	if got.Name != "a" {
+		t.Errorf("picked %q, want the enabled locked account", got.Name)
+	}
+}

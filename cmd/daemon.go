@@ -227,6 +227,11 @@ func daemonCommandRunner(st *store.Store) daemon.RunFunc {
 				_ = st.Save()
 			}
 		}
+		if res.AccountLocked {
+			if recordErr := st.RecordLocked(account.Name); recordErr == nil {
+				_ = st.Save()
+			}
+		}
 		return res.ExitCode, stdout, stderr, err
 	}
 }

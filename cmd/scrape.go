@@ -124,8 +124,7 @@ func executeScrape(ctx context.Context, out, errOut io.Writer, req scrape.Reques
 		return err
 	}
 	rows, runErr := collectScrapeRows(ctx, client, jobs, req)
-	rateLimited := xapi.IsRateLimited(runErr)
-	recordNativeUsage(errOut, st, rs, account, rateLimited)
+	recordNativeUsage(errOut, st, rs, account, runErr)
 	if runErr != nil && len(rows) == 0 {
 		return runErr
 	}

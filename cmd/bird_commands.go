@@ -216,6 +216,7 @@ func init() {
 		{"reply", "Reply to a tweet"},
 		{"search", "Search for tweets"},
 		{"thread", "Read a tweet thread"},
+		{"trend", "Get the posts under a news story"},
 		{"trending", "Alias for news"},
 		{"tweet", "Post a new tweet"},
 		{"unbookmark", "Remove a tweet from bookmarks"},

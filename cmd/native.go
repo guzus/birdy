@@ -49,6 +49,7 @@ var nativeCommands = map[string]func(context.Context, *xapi.Client, nativeArgs, 
 	"lists":         nativeLists,
 	"activity":      nativeActivity,
 	"news":          nativeNews,
+	"trend":         nativeTrend,
 }
 
 // defaultCounts overrides the common default of 20 where bird differs.
@@ -57,6 +58,7 @@ var defaultCounts = map[string]int{
 	"search":   10,
 	"lists":    100,
 	"news":     10,
+	"trend":    10,
 }
 
 func nativeCommandName(name string) string {
@@ -385,7 +387,7 @@ func filterTweets(tweets []xapi.Tweet, args nativeArgs) []xapi.Tweet {
 var tweetListCommands = map[string]bool{
 	"thread": true, "replies": true, "search": true, "home": true,
 	"user-tweets": true, "bookmarks": true, "list-timeline": true,
-	"likes": true, "mentions": true,
+	"likes": true, "mentions": true, "trend": true,
 }
 
 // tweetFlagAccepted widens the common set with the flags that only make sense
@@ -556,7 +558,7 @@ func (route commandCapture) runNative(ctx context.Context, account *store.Accoun
 		maxArgs = len(parsed.positionals)
 	case "reply":
 		maxArgs = 2
-	case "tweet", "follow", "unfollow", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity":
+	case "tweet", "follow", "unfollow", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
 		maxArgs = 1
 	}
 	if len(parsed.positionals) > maxArgs {
@@ -568,17 +570,22 @@ func (route commandCapture) runNative(ctx context.Context, account *store.Accoun
 	if n, ok := defaultCounts[command]; ok && !parsed.countSet {
 		parsed.count = n
 	}
-	return handler(ctx, client, parsed, out)
+	return describeAccountError(command, account.Name, handler(ctx, client, parsed, out))
 }
 
 // recordNativeUsage mirrors the bookkeeping the bird path performs after a run,
 // so rotation state stays consistent whichever engine served the command.
 // Failures here are reported but do not mask the command's own result.
-func recordNativeUsage(errOut io.Writer, st *store.Store, rs *state.State, account *store.Account, rateLimited bool) {
+func recordNativeUsage(errOut io.Writer, st *store.Store, rs *state.State, account *store.Account, runErr error) {
 	if err := st.RecordUsage(account.Name); err != nil {
 		fmt.Fprintf(errOut, "[birdy] warning: recording account usage: %v\n", err)
 	}
-	if rateLimited {
+	if xapi.IsAccountLocked(runErr) {
+		if err := st.RecordLocked(account.Name); err != nil {
+			fmt.Fprintf(errOut, "[birdy] warning: recording account lock: %v\n", err)
+		}
+	}
+	if xapi.IsRateLimited(runErr) {
 		if err := st.RecordRateLimit(account.Name); err != nil {
 			fmt.Fprintf(errOut, "[birdy] warning: recording rate limit: %v\n", err)
 		}
@@ -868,6 +875,7 @@ var emptyMessages = map[string]string{
 	"likes":         "No liked tweets found.",
 	"mentions":      "No mentions found.",
 	"news":          "No news items found.",
+	"trend":         "No posts found for this story.",
 }
 
 const defaultEmptyMessage = "No tweets found."

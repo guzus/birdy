@@ -81,6 +81,10 @@ drops tweets with no parsable date.
 birdy home
 birdy search "golang"
 birdy scrape --handle nasa --search "moon" -n 50
+
+# Open one story from `birdy news` (its id is twitter://trending/<id>). Reads
+# the story page, not search, so it works when X restricts search.
+birdy trend twitter://trending/2129860205487788303 -n 20 --json
 birdy read 1234567890
 
 # Get the thread and its focal post in one fetch
