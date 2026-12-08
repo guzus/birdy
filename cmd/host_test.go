@@ -310,6 +310,11 @@ func TestBuildHostedMuxServesHealthzAndStatic(t *testing.T) {
 }
 
 func TestHostedAPICommandIncludesSecurityHeaders(t *testing.T) {
+	// The handler runs the command for real. Without an empty store it picked
+	// an account from the developer's own ~/.config/birdy and fetched its
+	// home timeline on every test run.
+	t.Setenv("HOME", t.TempDir())
+
 	req := httptest.NewRequest(http.MethodPost, "http://example.com/api/command", strings.NewReader(`{"command":"home"}`))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("X-Invite-Code", "birdy")
