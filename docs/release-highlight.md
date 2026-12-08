@@ -11,7 +11,7 @@ brew trust guzus/tap && brew install guzus/tap/birdy
 # or: curl -fsSL https://raw.githubusercontent.com/guzus/birdy/main/install.sh | bash
 ```
 
-All 24 commands are served natively in Go. `pkg/tweet` is the embeddable
+All 25 commands are served natively in Go. `pkg/tweet` is the embeddable
 library for reading X from a Go service, frozen under semver — see
 [COMPATIBILITY.md](https://github.com/guzus/birdy/blob/main/COMPATIBILITY.md)
 for what it covers, and what it cannot.

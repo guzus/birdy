@@ -374,3 +374,49 @@ func formatPostCount(count int64) string {
 		return strconv.FormatInt(count, 10)
 	}
 }
+
+// nativeTrend returns the posts under one X story: what `news` lists by
+// headline. It reads the story page rather than searching for the headline,
+// so it serves accounts X has shut out of search.
+func nativeTrend(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	if args.positional == "" {
+		return fmt.Errorf("trend: missing story id (the id of a `birdy news` item, e.g. twitter://trending/<id>)")
+	}
+	if _, ok := xapi.ParseTrendID(args.positional); !ok {
+		return fmt.Errorf("trend: %q is not a story id, twitter://trending/<id> link or x.com/i/trending/<id> URL", args.positional)
+	}
+	trend, err := c.Trend(ctx, args.positional, args.count)
+	if err != nil {
+		return err
+	}
+	return renderTweets(out, trend.Posts, args)
+}
+
+// accountError replaces X's wording for an answer that is about the account,
+// not the request, with one that names the account. It unwraps to the
+// original so rotation bookkeeping still sees what X said.
+type accountError struct {
+	message string
+	err     error
+}
+
+func (e *accountError) Error() string { return e.message }
+func (e *accountError) Unwrap() error { return e.err }
+
+// describeAccountError names the account X restricted. X's own text for these
+// ("Closed gate stopped execution of the pipeline") reads as a birdy bug or a
+// bad query, and neither a retry nor a code change recovers either case.
+func describeAccountError(command, account string, err error) error {
+	switch {
+	case err == nil:
+		return nil
+	case xapi.IsAccountLocked(err):
+		if command == "search" {
+			return &accountError{err: err, message: fmt.Sprintf("X restricted search for account %s (locked: log in at x.com to unlock)", account)}
+		}
+		return &accountError{err: err, message: fmt.Sprintf("X refused %s for account %s (locked: log in at x.com to unlock)", command, account)}
+	case xapi.SearchGate(err) != "":
+		return &accountError{err: err, message: fmt.Sprintf("X restricted search for account %s (%s)", account, xapi.SearchGate(err))}
+	}
+	return err
+}

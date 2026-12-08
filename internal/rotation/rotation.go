@@ -25,6 +25,17 @@ const (
 // rate limit on most endpoints resets on a 15-minute sliding window.
 const QuotaCooldown = 15 * time.Minute
 
+// LockRecheck is how long rotation passes over an account after X reported
+// it "temporarily locked". Nothing birdy does unlocks an account (its owner
+// has to log in at x.com), so retrying sooner only repeats the refusal; the
+// window exists so an account that was unlocked returns to rotation by itself.
+const LockRecheck = 6 * time.Hour
+
+// Locked reports whether an account is inside its LockRecheck window.
+func Locked(a store.Account, now time.Time) bool {
+	return !a.LockedAt.IsZero() && now.Sub(a.LockedAt) < LockRecheck
+}
+
 // ParseStrategy converts a string to a Strategy.
 func ParseStrategy(s string) (Strategy, error) {
 	switch Strategy(s) {
@@ -54,6 +65,20 @@ func Pick(accounts []store.Account, strategy Strategy, lastUsedName string) (*st
 		return nil, fmt.Errorf("every account is disabled; re-enable one with `birdy account enable <name>`")
 	}
 	accounts = enabled
+
+	// A locked account is skipped while any other can serve. When every
+	// account is locked the pick falls through to them, so the command fails
+	// with X's answer naming the account rather than "no accounts".
+	now := time.Now()
+	unlocked := make([]store.Account, 0, len(accounts))
+	for _, a := range accounts {
+		if !Locked(a, now) {
+			unlocked = append(unlocked, a)
+		}
+	}
+	if len(unlocked) > 0 {
+		accounts = unlocked
+	}
 
 	switch strategy {
 	case RoundRobin:

@@ -6,7 +6,9 @@ import (
 	"io"
 	"strings"
 	"text/tabwriter"
+	"time"
 
+	"github.com/guzus/birdy/internal/rotation"
 	"github.com/guzus/birdy/internal/state"
 	"github.com/guzus/birdy/internal/store"
 	"github.com/spf13/cobra"
@@ -152,7 +154,7 @@ var accountListCmd = &cobra.Command{
 			fmt.Fprintf(w, "%s\t%s\t%s\t%d\t%s\t%s\n",
 				a.Name,
 				accountAccessLabel(a.ReadOnly),
-				accountStateLabel(a.Disabled),
+				accountRotationLabel(a, time.Now()),
 				a.UseCount,
 				lastUsed,
 				a.AddedAt.Format("2006-01-02 15:04"),
@@ -332,6 +334,15 @@ func setAccountEnabled(cmd *cobra.Command, name string, enabled bool) error {
 		fmt.Fprintf(out, "`--account %s` still selects it explicitly\n", name)
 	}
 	return nil
+}
+
+// accountRotationLabel is the ROTATION column: an enabled account X reported
+// locked is shown as such, because rotation is passing over it.
+func accountRotationLabel(a store.Account, now time.Time) string {
+	if !a.Disabled && rotation.Locked(a, now) {
+		return "locked"
+	}
+	return accountStateLabel(a.Disabled)
 }
 
 func accountStateLabel(disabled bool) string {

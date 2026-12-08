@@ -330,6 +330,9 @@ func handleAPIMultiCommand(inviteCode string) http.HandlerFunc {
 				if res.RateLimited {
 					_ = st.RecordRateLimit(t.Account.Name)
 				}
+				if res.AccountLocked {
+					_ = st.RecordLocked(t.Account.Name)
+				}
 				results[i] = apiMultiOpResult{
 					ID:        t.ID,
 					OK:        true,

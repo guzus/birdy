@@ -181,6 +181,12 @@ var nativeCommandHelps = map[string]nativeCommandHelp{
 	"news": {usage: "news [--for-you|--news-only|--sports|--entertainment|--trending-only]", examples: []string{
 		`birdy news --ai-only -n 20 --plain`,
 	}},
+	"trend": {usage: "trend <id|twitter://trending/id|url>", examples: []string{
+		`birdy trend twitter://trending/2129860205487788303 -n 20 --json`,
+		`birdy trend https://x.com/i/trending/2129860205487788303 --plain`,
+	}, notes: "Takes the id of a `birdy news` item and returns the posts on that story's page. " +
+		"It does not use search, so it works on accounts X has restricted from searching. " +
+		"The page carries about 50 posts; a larger -n returns what it carries."},
 }
 
 // helpRequested reports whether argv asks for help before the `--`

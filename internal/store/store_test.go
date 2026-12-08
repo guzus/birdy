@@ -540,3 +540,37 @@ func TestOpenPathQuarantinesCorruptStore(t *testing.T) {
 		t.Fatalf("expected quarantined corrupt store file in %s", filepath.Dir(path))
 	}
 }
+
+func TestRecordLockedPersistsAndUpdateClears(t *testing.T) {
+	path := tempStorePath(t)
+	st, _ := OpenPath(path)
+	st.Add("alice", "token_a", "ct0_a")
+
+	if err := st.RecordLocked("alice"); err != nil {
+		t.Fatalf("RecordLocked: %v", err)
+	}
+	if err := st.RecordLocked("nobody"); err == nil {
+		t.Error("expected an error for an unknown account")
+	}
+	if err := st.Save(); err != nil {
+		t.Fatal(err)
+	}
+
+	reopened, err := OpenPath(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, _ := reopened.Get("alice")
+	if a.LockedAt.IsZero() {
+		t.Fatal("lock did not survive a save")
+	}
+
+	// New cookies come from a new login, which is what unlocks an account.
+	if err := reopened.Update("alice", "new_token", "new_ct0"); err != nil {
+		t.Fatal(err)
+	}
+	a, _ = reopened.Get("alice")
+	if !a.LockedAt.IsZero() {
+		t.Error("updating credentials should clear the lock")
+	}
+}

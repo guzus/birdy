@@ -67,6 +67,14 @@ func (p *chubbyAccounts) rateLimited(name string) {
 	}
 }
 
+func (p *chubbyAccounts) locked(name string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if st, err := p.open(); err == nil && st.RecordLocked(name) == nil {
+		_ = st.Save()
+	}
+}
+
 type chubbyOutput struct {
 	buf       bytes.Buffer
 	truncated bool
@@ -165,6 +173,9 @@ func runChubbyTool(ctx context.Context, command string, args []string) (string, 
 	var out chubbyOutput
 	// Pass the approved command directly. CLI fallback and global flags are not model tools.
 	err = (commandCapture{}).runNative(ctx, account, argv, &out, io.Discard)
+	if xapi.IsAccountLocked(err) {
+		hostedChubbyAccounts.locked(account.Name)
+	}
 	if xapi.IsRateLimited(err) {
 		hostedChubbyAccounts.rateLimited(account.Name)
 		return "", errors.New("X rate limit reached")

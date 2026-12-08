@@ -667,3 +667,38 @@ func TestMultiFetchNeverReplaysRateLimitedWrite(t *testing.T) {
 		t.Fatalf("unexpected write outcome: %+v", op)
 	}
 }
+
+// A locked account refuses every op, so the op moves to another account and
+// the locked one is stamped, which keeps rotation from offering it again.
+func TestMultiFetchMovesALockedOpToAnotherAccount(t *testing.T) {
+	storePath := setupMultiFetchTest(t, "alpha", "beta")
+	sr := newScriptedRunner(func(op, account string, attempt int, _ context.Context) (runner.Result, string, string, error) {
+		if account == "alpha" {
+			return runner.Result{ExitCode: 1, AccountLocked: true}, "", "X restricted search for account alpha (locked: log in at x.com to unlock)", nil
+		}
+		return runner.Result{}, `[{"id":"1"}]`, "", nil
+	})
+	multiFetchRun = sr.run
+
+	manifest := writeMultiFetchManifest(t, MultiFetchOperation{ID: "ai", Args: []string{"search", "ai", "--json"}})
+	if _, stderr, err := runMultiFetchCmd(t, "--manifest", manifest, "--output-dir", t.TempDir()); err != nil {
+		t.Fatalf("multi-fetch returned error: %v\nstderr=%s", err, stderr)
+	}
+
+	calls := sr.callsFor("ai")
+	if len(calls) != 2 || calls[0].Account != "alpha" || calls[1].Account != "beta" {
+		t.Fatalf("expected alpha then beta, got %+v", calls)
+	}
+	st, err := store.OpenPath(storePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	alpha, _ := st.Get("alpha")
+	beta, _ := st.Get("beta")
+	if alpha.LockedAt.IsZero() || !beta.LockedAt.IsZero() {
+		t.Errorf("lock stamps: alpha=%v beta=%v", alpha.LockedAt, beta.LockedAt)
+	}
+	if alpha.RateLimitCount != 0 {
+		t.Error("a lock was counted as a rate limit")
+	}
+}

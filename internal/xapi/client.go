@@ -19,6 +19,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -50,6 +51,15 @@ type APIError struct {
 	// falling through to an alternate endpoint that would report the same
 	// thing less clearly.
 	Terminal bool
+	// AccountLocked reports X's "this account is temporarily locked" answer:
+	// the session is refused until its owner logs in at x.com and clears the
+	// challenge. No retry or code change recovers it.
+	AccountLocked bool
+	// SearchGate names the closed gate when X refuses search for this account
+	// (LatestTabSrpDenySuspendedUsers, TopTabSrpDenySuspendedUsers; a session
+	// X no longer recognizes gets the ...SrpDenyLoggedOutUsers variants). Other
+	// operations on the same account keep working.
+	SearchGate string
 }
 
 func (e *APIError) Error() string {
@@ -311,16 +321,23 @@ func (c *Client) articlePlainText(ctx context.Context, userID, tweetID string) (
 	return "", ""
 }
 
+// nativeQueryIDs are operations outside bird's generated set.
+var nativeQueryIDs = map[string][]string{
+	// Verified against the authenticated X web client's POST operation.
+	"UserTweetsAndReplies": {"FmuxExUC21Xn_C2NwtX5sQ"},
+	// The story page's query. Read from the Relay params block (id/name) of
+	// x.com's web bundle on 2026-12-08 and verified live; see trend.go.
+	trendOperation: {"qmeJDeSnCj4ZkQSybNqELw"},
+}
+
 // operationQueryIDs returns the persisted-query hashes to try for an operation.
 // BIRDY_<OPERATION>_QUERY_ID overrides the generated list, so a rotation can be
 // worked around without a release.
 func operationQueryIDs(operation string) []string {
 	envKey := "BIRDY_" + strings.ToUpper(camelToSnake(operation)) + "_QUERY_ID"
 	generated := queryIDs[operation]
-	// This native profile operation is not in bird's generated operation set.
-	// Verified against the authenticated X web client's POST operation.
-	if operation == "UserTweetsAndReplies" {
-		generated = []string{"FmuxExUC21Xn_C2NwtX5sQ"}
+	if native, ok := nativeQueryIDs[operation]; ok {
+		generated = native
 	}
 
 	ids := make([]string, 0, len(generated)+2)
@@ -383,6 +400,9 @@ func (c *Client) do(req *http.Request) ([]byte, error) {
 	}
 
 	if resp.StatusCode != http.StatusOK {
+		if accountErr := accountErrorFromEnvelope(body, resp.StatusCode); accountErr != nil {
+			return nil, accountErr
+		}
 		return nil, &APIError{
 			StatusCode:  resp.StatusCode,
 			Message:     truncate(strings.TrimSpace(string(body)), 200),
@@ -391,6 +411,9 @@ func (c *Client) do(req *http.Request) ([]byte, error) {
 	}
 	if rateErr := rateLimitErrorFromEnvelope(body); rateErr != nil {
 		return nil, rateErr
+	}
+	if accountErr := accountErrorFromEnvelope(body, 0); accountErr != nil {
+		return nil, accountErr
 	}
 	return body, nil
 }
@@ -503,4 +526,56 @@ func (c *Client) SetDialContext(dial func(ctx context.Context, network, addr str
 		ExpectContinueTimeout: 1 * time.Second,
 	}
 	c.httpClient = &http.Client{Timeout: c.httpClient.Timeout, Transport: transport}
+}
+
+var searchGatePattern = regexp.MustCompile(`\(([A-Za-z]*SrpDeny[A-Za-z]*)\)`)
+
+// accountErrorFromEnvelope recognizes the two answers that describe the
+// account rather than the request, so callers can name the account and stop
+// retrying it instead of relaying X's pipeline wording:
+//
+//   - search refused: "InvalidArgument: ProductDisabled: Closed gate stopped
+//     execution of the pipeline (LatestTabSrpDenySuspendedUsers)";
+//   - session locked: "Authorization: Denied by access control: To protect our
+//     users from spam and other malicious activity, this account is
+//     temporarily locked. Please log in to https://twitter.com to unlock your
+//     account." (code 326 on the v1.1 envelope).
+//
+// X sends both with HTTP 200 on GraphQL, so status is 0 there.
+func accountErrorFromEnvelope(body []byte, status int) *APIError {
+	var envelope struct {
+		Errors []struct {
+			Code    int    `json:"code"`
+			Message string `json:"message"`
+		} `json:"errors"`
+	}
+	if err := json.Unmarshal(body, &envelope); err != nil {
+		return nil
+	}
+	for _, item := range envelope.Errors {
+		message := strings.TrimSpace(item.Message)
+		if item.Code == 326 || strings.Contains(strings.ToLower(message), "temporarily locked") {
+			return &APIError{StatusCode: status, Message: message, Code: item.Code, Terminal: true, AccountLocked: true}
+		}
+		if m := searchGatePattern.FindStringSubmatch(message); m != nil {
+			return &APIError{StatusCode: status, Message: message, Code: item.Code, Terminal: true, SearchGate: m[1]}
+		}
+	}
+	return nil
+}
+
+// IsAccountLocked reports whether err is X refusing a locked session.
+func IsAccountLocked(err error) bool {
+	var apiErr *APIError
+	return asAPIError(err, &apiErr) && apiErr.AccountLocked
+}
+
+// SearchGate returns the gate X closed on this account's search, or "" when
+// err is not a search restriction.
+func SearchGate(err error) string {
+	var apiErr *APIError
+	if asAPIError(err, &apiErr) {
+		return apiErr.SearchGate
+	}
+	return ""
 }

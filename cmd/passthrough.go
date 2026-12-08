@@ -100,7 +100,7 @@ func runPassthrough(cmd *cobra.Command, args []string) error {
 		if rateLimited && verboseFlag {
 			fmt.Fprintf(errOut, "[birdy] %s hit a rate limit (HTTP 429)\n", account.Name)
 		}
-		recordNativeUsage(errOut, st, rs, account, rateLimited)
+		recordNativeUsage(errOut, st, rs, account, err)
 		return err
 	}
 	if verboseFlag {

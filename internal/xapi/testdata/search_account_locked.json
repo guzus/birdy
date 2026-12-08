@@ -1,0 +1,35 @@
+{
+  "data": {},
+  "errors": [
+    {
+      "bounce": {
+        "bounce_location": "https://twitter.com/account/access",
+        "sub_error_code": 0
+      },
+      "code": 326,
+      "extensions": {
+        "bounce": {
+          "bounce_location": "https://twitter.com/account/access",
+          "sub_error_code": 0
+        },
+        "code": 326,
+        "kind": "Permissions",
+        "name": "AuthorizationError",
+        "source": "Client"
+      },
+      "kind": "Permissions",
+      "locations": [
+        {
+          "column": 3,
+          "line": 2
+        }
+      ],
+      "message": "Authorization: Denied by access control: To protect our users from spam and other malicious activity, this account is temporarily locked. Please log in to https://twitter.com to unlock your account.",
+      "name": "AuthorizationError",
+      "path": [
+        "search_by_raw_query"
+      ],
+      "source": "Client"
+    }
+  ]
+}

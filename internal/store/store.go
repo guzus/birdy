@@ -28,6 +28,10 @@ type Account struct {
 	UseCount          int64     `json:"use_count"`
 	LastRateLimitedAt time.Time `json:"last_rate_limited_at,omitempty"`
 	RateLimitCount    int64     `json:"rate_limit_count,omitempty"`
+	// LockedAt is when X last answered this account with "temporarily
+	// locked". Rotation passes over the account for rotation.LockRecheck
+	// afterwards; only its owner logging in at x.com clears the lock itself.
+	LockedAt time.Time `json:"locked_at,omitempty"`
 }
 
 // Store manages multiple accounts persisted to disk.
@@ -346,6 +350,22 @@ func (s *Store) RecordRateLimit(name string) error {
 	return fmt.Errorf("account %q not found", name)
 }
 
+// RecordLocked stamps X's "this account is temporarily locked" answer so
+// rotation stops picking the account.
+func (s *Store) RecordLocked(name string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	name = normalizeAccountName(name)
+	for i := range s.Accounts {
+		if s.Accounts[i].Name == name {
+			s.Accounts[i].LockedAt = time.Now()
+			return nil
+		}
+	}
+	return fmt.Errorf("account %q not found", name)
+}
+
 // Len returns the number of stored accounts.
 func (s *Store) Len() int {
 	s.mu.Lock()
@@ -375,6 +395,8 @@ func (s *Store) Update(name, authToken, ct0 string) error {
 		if s.Accounts[i].Name == name {
 			s.Accounts[i].AuthToken = authToken
 			s.Accounts[i].CT0 = ct0
+			// Fresh cookies come from a fresh login, which is what unlocks.
+			s.Accounts[i].LockedAt = time.Time{}
 			return nil
 		}
 	}

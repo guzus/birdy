@@ -492,6 +492,9 @@ func executeMultiFetchTask(ctx context.Context, st *store.Store, t multiFetchTas
 		if res.RateLimited {
 			_ = st.RecordRateLimit(acc.Name)
 		}
+		if res.AccountLocked {
+			_ = st.RecordLocked(acc.Name)
+		}
 
 		o.Status = classifyMultiFetchOp(res, stdout, runErr)
 		o.ExitCode = res.ExitCode
@@ -499,7 +502,10 @@ func executeMultiFetchTask(ctx context.Context, st *store.Store, t multiFetchTas
 		o.RunErr = runErr
 		o.Reason = multiFetchReason(res, stdout, stderr, runErr)
 
-		if o.Status != multiFetchStatusRateLimited || retriesLeft <= 0 || opts.PinnedAccount || t.Mutating {
+		// A locked account fails every op the same way, so its ops move to
+		// another account exactly like rate-limited ones.
+		retryable := o.Status == multiFetchStatusRateLimited || res.AccountLocked
+		if !retryable || retriesLeft <= 0 || opts.PinnedAccount || t.Mutating {
 			break
 		}
 		next := pickMultiFetchRetryAccount(st.List(), tried, time.Now())
@@ -609,12 +615,12 @@ func multiFetchCooling(a store.Account, now time.Time) bool {
 
 // pickMultiFetchRetryAccount chooses where a rate-limited op is retried:
 // quota-aware over the accounts not yet tried for this op, minus anything
-// disabled or cooling. nil means there is no
+// disabled, cooling or locked. nil means there is no
 // account worth retrying on, so the op is reported rate_limited as-is.
 func pickMultiFetchRetryAccount(accounts []store.Account, tried map[string]bool, now time.Time) *store.Account {
 	eligible := make([]store.Account, 0, len(accounts))
 	for _, a := range accounts {
-		if tried[a.Name] || a.Disabled || multiFetchCooling(a, now) {
+		if tried[a.Name] || a.Disabled || multiFetchCooling(a, now) || rotation.Locked(a, now) {
 			continue
 		}
 		eligible = append(eligible, a)

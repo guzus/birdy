@@ -273,6 +273,11 @@ func QueryIDSnapshot() QueryIDReport {
 	for operation := range queryIDs {
 		operations = append(operations, operation)
 	}
+	for operation := range nativeQueryIDs {
+		if _, generated := queryIDs[operation]; !generated {
+			operations = append(operations, operation)
+		}
+	}
 	slices.Sort(operations)
 
 	for _, operation := range operations {
@@ -282,7 +287,7 @@ func QueryIDSnapshot() QueryIDReport {
 		switch {
 		case strings.TrimSpace(os.Getenv(envKey)) != "":
 			entry.Source = envKey
-		case len(queryIDs[operation]) > 0:
+		case len(queryIDs[operation]) > 0 || len(nativeQueryIDs[operation]) > 0:
 			entry.Source = "generated"
 		default:
 			entry.Source = "discovered"

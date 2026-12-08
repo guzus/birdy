@@ -881,6 +881,20 @@ birdy -s least-used search "rust"
 birdy -s random home
 ```
 
+Every strategy passes over an account for six hours after X answers it with
+"this account is temporarily locked": only logging in at x.com unlocks it, so
+retrying sooner repeats the refusal. `birdy account update <name>` with fresh
+cookies puts it back at once, and `-a <name>` still selects it. When X refuses
+search for an account, birdy says so by name:
+
+```
+Error: X restricted search for account main (LatestTabSrpDenySuspendedUsers)
+Error: X restricted search for account alt1 (locked: log in at x.com to unlock)
+```
+
+The first is X's restriction on that account's search alone; its other
+commands, `trend` included, keep working.
+
 ## Native Go engine
 
 birdy serves these commands itself, in Go, with no Node.js and no `bird` binary:
@@ -888,7 +902,22 @@ birdy serves these commands itself, in Go, with no Node.js and no `bird` binary:
 `read` `thread` `replies` `search` `home` `user-tweets` `bookmarks`
 `list-timeline` `whoami` `about` `likes` `followers` `following`
 `tweet` `reply` `follow` `unfollow` `unbookmark` `check` `mentions`
-`query-ids` `lists` `activity` `news` (also available as `trending`)
+`query-ids` `lists` `activity` `news` (also available as `trending`) `trend`
+
+`trend` opens one story from `news`. A story item's `id` is
+`twitter://trending/<id>` (plain trends carry a `twitter://search/...` id
+instead, which `trend` rejects); pass that id, the bare number, or the
+`https://x.com/i/trending/<id>` URL and you get the posts on the story's page,
+with the output modes and filters `search` has:
+
+```bash
+birdy news --json -n 5 | jq -r '.[].id'          # twitter://trending/2129860205487788303
+birdy trend twitter://trending/2129860205487788303 -n 20 --json
+```
+
+It reads the story page (X's `AiTrendById` query), not search, so it works on
+an account X has shut out of search. The page carries about 50 posts and
+`trend` does not page past them.
 
 The CLI, hosted command endpoints, daemon, and batch workflows use the same
 native command selection. The release ships as a single Go binary.
@@ -1246,6 +1275,10 @@ rotates faster than this repo updates, override without a release:
 ```bash
 export BIRDY_TWEET_DETAIL_QUERY_ID=<current-hash>
 ```
+
+`trend`'s `AiTrendById` id comes from X's newer Relay web client, which birdy's
+bundle discovery does not read yet. If it rotates, set
+`BIRDY_AI_TREND_BY_ID_QUERY_ID` until a release carries the new one.
 
 ## Getting auth tokens
 

@@ -158,6 +158,9 @@ func fetchScanSource(ctx context.Context, source scanSource) ([]scanPost, error)
 			}
 		}
 	}
+	if xapi.IsAccountLocked(err) {
+		hostedChubbyAccounts.locked(account.Name)
+	}
 	if xapi.IsRateLimited(err) {
 		hostedChubbyAccounts.rateLimited(account.Name)
 	}

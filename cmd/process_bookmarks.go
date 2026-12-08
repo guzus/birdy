@@ -236,6 +236,11 @@ func runProcessBookmarks(cmd *cobra.Command, args []string) error {
 			_ = st.Save()
 		}
 	}
+	if res.AccountLocked {
+		if lockErr := st.RecordLocked(account.Name); lockErr == nil {
+			_ = st.Save()
+		}
+	}
 	if res.ExitCode != 0 {
 		return fmt.Errorf("bird bookmarks failed (exit %d): %s", res.ExitCode, stderr)
 	}
