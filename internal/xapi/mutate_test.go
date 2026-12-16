@@ -2,6 +2,7 @@ package xapi
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -166,3 +167,129 @@ func TestDeleteBookmarkSurfaces200Errors(t *testing.T) {
 		t.Fatal("expected an error reported alongside HTTP 200")
 	}
 }
+
+func TestCreateBookmarkSendsTheTweetID(t *testing.T) {
+	var path, body string
+	c := mutateClient(t, func(w http.ResponseWriter, r *http.Request) {
+		path = r.URL.Path
+		b, _ := io.ReadAll(r.Body)
+		body = string(b)
+		w.Write([]byte(`{"data":{"tweet_bookmark_put":"Done"}}`))
+	})
+	if err := c.CreateBookmark(context.Background(), "1900000000000000001"); err != nil {
+		t.Fatalf("CreateBookmark: %v", err)
+	}
+	if !strings.HasSuffix(path, "/CreateBookmark") {
+		t.Errorf("path = %q, want the CreateBookmark operation", path)
+	}
+	if !strings.Contains(body, `"tweet_id":"1900000000000000001"`) || !strings.Contains(body, `"queryId":"`) {
+		t.Errorf("body = %s, want tweet_id and queryId", body)
+	}
+}
+
+func TestCreateBookmarkSurfaces200Errors(t *testing.T) {
+	c := mutateClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Write([]byte(`{"errors":[{"message":"nope"}]}`))
+	})
+	if err := c.CreateBookmark(context.Background(), "1900000000000000001"); err == nil {
+		t.Fatal("expected an error reported alongside HTTP 200")
+	}
+}
+
+func TestBlockAndUnblockPostTheUserID(t *testing.T) {
+	cases := []struct {
+		name string
+		act  func(*Client) (string, error)
+		path string
+	}{
+		{"block", func(c *Client) (string, error) { return c.Block(context.Background(), "42") }, "/blocks/create.json"},
+		{"unblock", func(c *Client) (string, error) { return c.Unblock(context.Background(), "42") }, "/blocks/destroy.json"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var gotPath, form, method, csrf string
+			c := mutateClient(t, func(w http.ResponseWriter, r *http.Request) {
+				gotPath, method, csrf = r.URL.Path, r.Method, r.Header.Get("x-csrf-token")
+				b, _ := io.ReadAll(r.Body)
+				form = string(b)
+				w.Write([]byte(`{"id_str":"42","screen_name":"Spammer"}`))
+			})
+			c.SetBlockEndpoints([]string{c.baseURL + tc.path})
+
+			name, err := tc.act(c)
+			if err != nil {
+				t.Fatalf("%s: %v", tc.name, err)
+			}
+			if name != "Spammer" {
+				t.Errorf("screen name = %q, want Spammer", name)
+			}
+			if method != http.MethodPost || gotPath != tc.path || csrf != "b" {
+				t.Errorf("request = %s %s csrf %q", method, gotPath, csrf)
+			}
+			if form != "skip_status=true&user_id=42" {
+				t.Errorf("form = %q", form)
+			}
+		})
+	}
+}
+
+func TestBlockDefaultsToTheV11Endpoints(t *testing.T) {
+	c, err := NewClient(Credentials{AuthToken: "a", CT0: "b"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A stub transport records the URLs tried; no request leaves the process.
+	var tried []string
+	c.httpClient.Transport = roundTripFunc(func(r *http.Request) (*http.Response, error) {
+		tried = append(tried, r.URL.String())
+		return &http.Response{StatusCode: 503, Body: io.NopCloser(strings.NewReader("down")), Header: http.Header{}}, nil
+	})
+	if _, err := c.Block(context.Background(), "42"); err == nil {
+		t.Fatal("expected an error")
+	}
+	want := []string{"https://x.com/i/api/1.1/blocks/create.json", "https://api.twitter.com/1.1/blocks/create.json"}
+	if strings.Join(tried, " ") != strings.Join(want, " ") {
+		t.Errorf("tried %v, want %v (and no GraphQL fallback)", tried, want)
+	}
+}
+
+// A missing account is a final answer; trying the next endpoint would spend a
+// request to learn the same thing.
+func TestBlockStopsOnUserNotFound(t *testing.T) {
+	for _, code := range []string{"50", "108"} {
+		t.Run(code, func(t *testing.T) {
+			var hits atomic.Int32
+			c := mutateClient(t, func(w http.ResponseWriter, _ *http.Request) {
+				hits.Add(1)
+				w.WriteHeader(http.StatusNotFound)
+				w.Write([]byte(`{"errors":[{"code":` + code + `,"message":"gone"}]}`))
+			})
+			c.SetBlockEndpoints([]string{c.baseURL + "/blocks/create.json", c.baseURL + "/blocks/create.json"})
+
+			_, err := c.Block(context.Background(), "42")
+			if err == nil || !strings.Contains(err.Error(), "User not found") {
+				t.Fatalf("err = %v, want User not found", err)
+			}
+			if got := hits.Load(); got != 1 {
+				t.Errorf("a terminal answer must not retry; got %d requests", got)
+			}
+		})
+	}
+}
+
+func TestBlockReportsOtherCodes(t *testing.T) {
+	c := mutateClient(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+		w.Write([]byte(`{"errors":[{"code":64,"message":"Your account is suspended"}]}`))
+	})
+	c.SetBlockEndpoints([]string{c.baseURL + "/blocks/create.json"})
+
+	_, err := c.Block(context.Background(), "42")
+	if err == nil || !strings.Contains(err.Error(), "Your account is suspended (code 64)") {
+		t.Fatalf("err = %v, want X's message and code", err)
+	}
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }

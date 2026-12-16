@@ -154,6 +154,15 @@ func parseCreatedTweetID(body []byte) (string, error) {
 	return "", &APIError{Message: "tweet created but no ID returned"}
 }
 
+// CreateBookmark adds a tweet to the authenticated account's bookmarks.
+func (c *Client) CreateBookmark(ctx context.Context, tweetID string) error {
+	body, err := c.graphQLMutate(ctx, "CreateBookmark", map[string]any{"tweet_id": tweetID}, nil)
+	if err != nil {
+		return err
+	}
+	return graphQLErrors(body)
+}
+
 // DeleteBookmark removes a tweet from the authenticated account's bookmarks.
 func (c *Client) DeleteBookmark(ctx context.Context, tweetID string) error {
 	body, err := c.graphQLMutate(ctx, "DeleteBookmark", map[string]any{"tweet_id": tweetID}, nil)
@@ -222,7 +231,6 @@ const (
 )
 
 func (c *Client) friendshipViaREST(ctx context.Context, userID, action string) (string, error) {
-	form := url.Values{"user_id": {userID}, "skip_status": {"true"}}
 	endpoints := c.friendshipEndpoints
 	if endpoints == nil {
 		endpoints = []string{
@@ -230,6 +238,40 @@ func (c *Client) friendshipViaREST(ctx context.Context, userID, action string) (
 			"https://api.twitter.com/1.1/friendships/" + action + ".json",
 		}
 	}
+	return c.userActionViaREST(ctx, endpoints, userID, classifyFriendshipError)
+}
+
+// Block blocks a user by numeric id. It returns the canonical screen name when
+// X reports one.
+//
+// Unlike follow there is no GraphQL fallback: X's web client blocks through
+// this v1.1 endpoint, and bird carries no block mutation to port.
+func (c *Client) Block(ctx context.Context, userID string) (string, error) {
+	return c.blockViaREST(ctx, userID, "create")
+}
+
+// Unblock unblocks a user by numeric id.
+func (c *Client) Unblock(ctx context.Context, userID string) (string, error) {
+	return c.blockViaREST(ctx, userID, "destroy")
+}
+
+func (c *Client) blockViaREST(ctx context.Context, userID, action string) (string, error) {
+	endpoints := c.blockEndpoints
+	if endpoints == nil {
+		endpoints = []string{
+			"https://x.com/i/api/1.1/blocks/" + action + ".json",
+			"https://api.twitter.com/1.1/blocks/" + action + ".json",
+		}
+	}
+	return c.userActionViaREST(ctx, endpoints, userID, classifyBlockError)
+}
+
+// userActionViaREST posts a v1.1 user_id form to each endpoint in turn and
+// returns the screen name from the first that answers. classify decodes X's
+// error envelope; an envelope it can decode ends the attempt there, and only
+// an undecodable failure moves on to the next endpoint.
+func (c *Client) userActionViaREST(ctx context.Context, endpoints []string, userID string, classify func(*APIError) *APIError) (string, error) {
+	form := url.Values{"user_id": {userID}, "skip_status": {"true"}}
 
 	var lastErr error
 	for _, endpoint := range endpoints {
@@ -244,7 +286,7 @@ func (c *Client) friendshipViaREST(ctx context.Context, userID, action string) (
 		if err != nil {
 			var apiErr *APIError
 			if asAPIError(err, &apiErr) {
-				if decoded := classifyFriendshipError(apiErr); decoded != nil {
+				if decoded := classify(apiErr); decoded != nil {
 					// codeAlreadyInState means the requested end state already
 					// holds, which is success for an idempotent verb.
 					if decoded.Code == codeAlreadyInState {
@@ -289,6 +331,35 @@ func classifyFriendshipError(apiErr *APIError) *APIError {
 	case codeBlocked:
 		return &APIError{Code: first.Code, Message: "You have been blocked from following this account", Terminal: true}
 	case codeUserNotFound:
+		return &APIError{Code: first.Code, Message: "User not found", Terminal: true}
+	}
+	return &APIError{
+		Code:    first.Code,
+		Message: fmt.Sprintf("%s (code %d)", first.Message, first.Code),
+	}
+}
+
+// codeNoSuchUser is v1.1's generic "User not found."; codeUserNotFound is the
+// "Cannot find specified user" variant. Either means the id does not exist.
+const codeNoSuchUser = 50
+
+// classifyBlockError is classifyFriendshipError for blocks/create and
+// blocks/destroy. It decodes no "already in that state" code: none is known for
+// blocks, so any other error is reported as X worded it.
+func classifyBlockError(apiErr *APIError) *APIError {
+	var payload struct {
+		Errors []struct {
+			Message string `json:"message"`
+			Code    int    `json:"code"`
+		} `json:"errors"`
+	}
+	if json.Unmarshal([]byte(apiErr.Message), &payload) != nil || len(payload.Errors) == 0 {
+		return nil
+	}
+
+	first := payload.Errors[0]
+	switch first.Code {
+	case codeNoSuchUser, codeUserNotFound:
 		return &APIError{Code: first.Code, Message: "User not found", Terminal: true}
 	}
 	return &APIError{

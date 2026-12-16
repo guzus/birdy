@@ -91,8 +91,9 @@ A command is ported when all of these hold. Not when its unit tests pass.
 
 ## The write commands are a hole in this
 
-`tweet`, `reply`, `follow`, `unfollow` and `unbookmark` have **no safe
-differential test**. Running the oracle on them would post twice.
+`tweet`, `reply`, `follow`, `unfollow`, `bookmark`, `unbookmark`, `block` and
+`unblock` have **no safe differential test**. Running the oracle on them would
+post twice.
 
 They are therefore the one place where the method above does not apply, and
 they get the treatment that gap deserves:

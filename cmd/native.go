@@ -43,6 +43,9 @@ var nativeCommands = map[string]func(context.Context, *xapi.Client, nativeArgs, 
 	"follow":        nativeFollow,
 	"unfollow":      nativeUnfollow,
 	"unbookmark":    nativeUnbookmark,
+	"bookmark":      nativeBookmark,
+	"block":         nativeBlock,
+	"unblock":       nativeUnblock,
 	"check":         nativeCheck,
 	"mentions":      nativeMentions,
 	"query-ids":     nativeQueryIDs,
@@ -93,7 +96,7 @@ type nativeArgs struct {
 	// or list id depending on the command.
 	positional string
 	// positionals is every non-flag argument in order. reply takes two, and
-	// unbookmark is variadic.
+	// bookmark and unbookmark are variadic.
 	positionals []string
 	count       int
 	json        bool
@@ -457,6 +460,9 @@ var commandUnsupportedFlags = map[string]map[string]bool{
 	"follow":     writeCommandFlags,
 	"unfollow":   writeCommandFlags,
 	"unbookmark": writeCommandFlags,
+	"bookmark":   writeCommandFlags,
+	"block":      writeCommandFlags,
+	"unblock":    writeCommandFlags,
 }
 
 // writeCommandFlags are rejected by every mutating command, so anything beyond
@@ -554,11 +560,11 @@ func (route commandCapture) runNative(ctx context.Context, account *store.Accoun
 	// for writes, never act on a truncated request.
 	maxArgs := 0
 	switch command {
-	case "unbookmark":
+	case "bookmark", "unbookmark":
 		maxArgs = len(parsed.positionals)
 	case "reply":
 		maxArgs = 2
-	case "tweet", "follow", "unfollow", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
+	case "tweet", "follow", "unfollow", "block", "unblock", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
 		maxArgs = 1
 	}
 	if len(parsed.positionals) > maxArgs {

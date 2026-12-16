@@ -203,7 +203,7 @@ func TestNativeUnbookmarkRequiresAnID(t *testing.T) {
 // invocations fall back rather than being answered differently. --media
 // matters most: birdy has no upload path and must never drop it silently.
 func TestWriteCommandsRejectUnsupportedFlags(t *testing.T) {
-	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "unbookmark"} {
+	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
 		if nativeAcceptsFlags(command, []string{"--json"}) {
 			t.Errorf("%s should not accept --json natively", command)
 		}
@@ -220,7 +220,7 @@ func TestWriteCommandsRejectUnsupportedFlags(t *testing.T) {
 // covers the native path too. This pins that: making a write native must never
 // be a way around BIRDY_READ_ONLY or a read_only account.
 func TestReadOnlyGateCoversNativeWrites(t *testing.T) {
-	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "unbookmark"} {
+	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
 		if !nativeSupports(command) {
 			t.Fatalf("%s is expected to be native by now", command)
 		}
@@ -279,5 +279,141 @@ func TestNativeUnbookmarkKeepsRateLimitAlongsideOtherOutcomes(t *testing.T) {
 	}
 	if !strings.Contains(stdout.String(), "Removed bookmark for "+successful) {
 		t.Fatalf("missing success after rate limit: %q", stdout.String())
+	}
+}
+
+func TestNativeBookmarkReportsEachID(t *testing.T) {
+	srv := newWriteServer(t, 200, `{"data":{"tweet_bookmark_put":"Done"}}`)
+
+	var buf bytes.Buffer
+	args := nativeArgs{
+		emoji:       true,
+		command:     "bookmark",
+		positionals: []string{"1900000000000000001", "https://x.com/a/status/1900000000000000002"},
+	}
+	if err := nativeBookmark(context.Background(), writeClient(t, srv), args, &buf); err != nil {
+		t.Fatalf("nativeBookmark: %v", err)
+	}
+
+	want := "✅ Bookmarked 1900000000000000001\n" +
+		"✅ Bookmarked 1900000000000000002\n"
+	if buf.String() != want {
+		t.Errorf("output mismatch\n got: %q\nwant: %q", buf.String(), want)
+	}
+	if !strings.HasSuffix(srv.lastPath, "/CreateBookmark") {
+		t.Errorf("path = %q, want the CreateBookmark operation", srv.lastPath)
+	}
+	var sent struct {
+		Variables map[string]any `json:"variables"`
+		QueryID   string         `json:"queryId"`
+	}
+	if err := json.Unmarshal(srv.lastBody, &sent); err != nil {
+		t.Fatalf("request body was not JSON: %v", err)
+	}
+	if sent.Variables["tweet_id"] != "1900000000000000002" || sent.QueryID == "" {
+		t.Errorf("body = %s, want tweet_id and queryId", srv.lastBody)
+	}
+}
+
+func TestNativeBookmarkRequiresAnID(t *testing.T) {
+	srv := newWriteServer(t, 200, `{}`)
+	var buf bytes.Buffer
+	err := nativeBookmark(context.Background(), writeClient(t, srv), nativeArgs{command: "bookmark"}, &buf)
+	if err == nil || !strings.HasPrefix(err.Error(), "bookmark:") {
+		t.Fatalf("expected a bookmark usage error, got %v", err)
+	}
+	if srv.requests.Load() != 0 {
+		t.Error("no ids means no request")
+	}
+}
+
+func TestNativeBookmarkReportsFailures(t *testing.T) {
+	srv := newWriteServer(t, 200, `{"errors":[{"message":"nope"}]}`)
+	var buf bytes.Buffer
+	args := nativeArgs{command: "bookmark", positionals: []string{"1900000000000000001"}}
+	err := nativeBookmark(context.Background(), writeClient(t, srv), args, &buf)
+	if err == nil || !strings.Contains(err.Error(), "failed to add bookmark for 1900000000000000001: ") {
+		t.Fatalf("err = %v, want the id and X's error", err)
+	}
+	if srv.requests.Load() != 1 {
+		t.Errorf("a write must be attempted once; got %d requests", srv.requests.Load())
+	}
+}
+
+// blockServer answers the handle lookup and the v1.1 block endpoints. It
+// returns the client, the server's URL, and the paths and form bodies seen.
+func blockServer(t *testing.T, blockStatus int, blockBody string) (*xapi.Client, string, *[]string, *[]string) {
+	t.Helper()
+	var paths, forms []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		paths = append(paths, r.URL.Path)
+		if strings.Contains(r.URL.Path, "UserByScreenName") {
+			io.WriteString(w, `{"data":{"user":{"result":{"rest_id":"42","legacy":{"screen_name":"Spammer","name":"Spam"}}}}}`)
+			return
+		}
+		if r.Header.Get("content-type") != "application/x-www-form-urlencoded" || r.Header.Get("x-csrf-token") != "b" {
+			t.Errorf("block request headers: content-type %q, csrf %q",
+				r.Header.Get("content-type"), r.Header.Get("x-csrf-token"))
+		}
+		body, _ := io.ReadAll(r.Body)
+		forms = append(forms, string(body))
+		w.WriteHeader(blockStatus)
+		io.WriteString(w, blockBody)
+	}))
+	t.Cleanup(srv.Close)
+
+	c, err := xapi.NewClient(xapi.Credentials{AuthToken: "a", CT0: "b"})
+	if err != nil {
+		t.Fatalf("NewClient: %v", err)
+	}
+	c.SetBaseURL(srv.URL)
+	return c, srv.URL, &paths, &forms
+}
+
+func TestNativeBlockAndUnblockResolveTheHandle(t *testing.T) {
+	cases := []struct {
+		command string
+		run     func(context.Context, *xapi.Client, nativeArgs, io.Writer) error
+		path    string
+		want    string
+	}{
+		{"block", nativeBlock, "/blocks/create.json", "✅ Blocked @Spammer\n"},
+		{"unblock", nativeUnblock, "/blocks/destroy.json", "✅ Unblocked @Spammer\n"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.command, func(t *testing.T) {
+			c, base, paths, forms := blockServer(t, 200, `{"id_str":"42","screen_name":"Spammer"}`)
+			c.SetBlockEndpoints([]string{base + tc.path})
+
+			var buf bytes.Buffer
+			args := nativeArgs{emoji: true, command: tc.command, positional: "@spammer", positionals: []string{"@spammer"}}
+			if err := tc.run(context.Background(), c, args, &buf); err != nil {
+				t.Fatalf("%s: %v", tc.command, err)
+			}
+			if buf.String() != tc.want {
+				t.Errorf("output = %q, want %q", buf.String(), tc.want)
+			}
+			if got := (*paths)[len(*paths)-1]; got != tc.path {
+				t.Errorf("last path = %q, want %q", got, tc.path)
+			}
+			if len(*forms) != 1 || !strings.Contains((*forms)[0], "user_id=42") {
+				t.Errorf("forms = %v, want one request with user_id=42", *forms)
+			}
+		})
+	}
+}
+
+func TestNativeBlockNamesTheActionOnFailure(t *testing.T) {
+	c, base, _, forms := blockServer(t, http.StatusNotFound, `{"errors":[{"code":50,"message":"User not found."}]}`)
+	c.SetBlockEndpoints([]string{base + "/blocks/create.json", base + "/blocks/create.json"})
+
+	var buf bytes.Buffer
+	args := nativeArgs{command: "block", positional: "@spammer", positionals: []string{"@spammer"}}
+	err := nativeBlock(context.Background(), c, args, &buf)
+	if err == nil || !strings.Contains(err.Error(), "failed to block @Spammer: ") || !strings.Contains(err.Error(), "User not found") {
+		t.Fatalf("err = %v, want it to name the action and the cause", err)
+	}
+	if len(*forms) != 1 {
+		t.Errorf("a terminal answer must not try the next endpoint; got %d block requests", len(*forms))
 	}
 }
