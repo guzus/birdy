@@ -523,6 +523,7 @@ var queryIDs = map[string][]string{
 	"CreateTweet":              {"nmdAQXJDxw6-0KKF2on7eA", "TAJw1rBsjAtdNgTdlo2oeg"},
 	"CreateFriendship":         {"8h9JVdV8dlSyqyRDJEPCsA"},
 	"DestroyFriendship":        {"ppXWuagMNXgvzx6WoXBW0Q"},
+	"CreateBookmark":           {"aoDbu3RHznuiSkQ9aNM67Q"},
 	"DeleteBookmark":           {"Wlmlj2-xzyS1GN3a6cj-mQ"},
 	"ListOwnerships":           {"wQcOSjSQ8NtgxIwvYl1lMg"},
 	"ListMemberships":          {"BlEXXdARdSeL_0KyKHHvvg"},

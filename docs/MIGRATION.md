@@ -107,6 +107,10 @@ they get the treatment that gap deserves:
 Treat "the write tests pass" as meaning only that birdy sends what bird's
 source says to send.
 
+`bookmark`, `block` and `unblock` are birdy-only: bird has no such commands, so
+there is no oracle to compare against and no `--bird` path. They were tested
+only against mock servers and have not been verified against live X.
+
 ## Order of work
 
 Bird's removal is sequenced so no step is a breaking change until the last one,

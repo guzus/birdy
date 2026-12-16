@@ -104,6 +104,7 @@ func TestNativeSupports(t *testing.T) {
 		"read", "thread", "search", "home", "user-tweets", "replies",
 		"bookmarks", "list-timeline", "whoami", "about", "likes",
 		"followers", "following", "tweet", "reply", "follow", "unfollow", "unbookmark",
+		"bookmark", "block", "unblock",
 		"check", "mentions", "query-ids", "lists", "activity", "news",
 	} {
 		if !nativeSupports(command) {

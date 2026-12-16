@@ -113,7 +113,10 @@ Actions:
   %[1]s reply <id> "<text>"     Reply to a tweet
   %[1]s follow <username>       Follow a user
   %[1]s unfollow <username>     Unfollow a user
+  %[1]s bookmark <tweet-id>     Add a tweet to bookmarks
   %[1]s unbookmark <tweet-id>   Remove a tweet from bookmarks
+  %[1]s block <username>        Block a user
+  %[1]s unblock <username>      Unblock a user
 
 Lists:
   %[1]s lists <username>        Get lists for a user
@@ -133,7 +136,7 @@ Execution policy (aggressive tool use):
 - For research/exploration tasks, run multiple commands in sequence without waiting for confirmation.
 - If output is ambiguous, run follow-up commands until you can provide a clear, evidence-based answer.
 - Include concise evidence by referencing which commands were run.
-- Ask for confirmation only before state-changing actions (tweet, reply, follow, unfollow, unbookmark).
+- Ask for confirmation only before state-changing actions (tweet, reply, follow, unfollow, bookmark, unbookmark, block, unblock).
 
 When the user provides a tweet or thread URL (from x.com or twitter.com):
 1. Extract the tweet ID from the URL (the numeric part after /status/)

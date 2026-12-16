@@ -103,6 +103,9 @@ func runPassthrough(cmd *cobra.Command, args []string) error {
 		recordNativeUsage(errOut, st, rs, account, err)
 		return err
 	}
+	if err := birdyOnlyFallbackError(args); err != nil {
+		return err
+	}
 	if verboseFlag {
 		fmt.Fprintf(errOut, "[birdy] engine: bird (node)\n")
 	}

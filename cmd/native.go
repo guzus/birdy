@@ -43,6 +43,9 @@ var nativeCommands = map[string]func(context.Context, *xapi.Client, nativeArgs, 
 	"follow":        nativeFollow,
 	"unfollow":      nativeUnfollow,
 	"unbookmark":    nativeUnbookmark,
+	"bookmark":      nativeBookmark,
+	"block":         nativeBlock,
+	"unblock":       nativeUnblock,
 	"check":         nativeCheck,
 	"mentions":      nativeMentions,
 	"query-ids":     nativeQueryIDs,
@@ -93,7 +96,7 @@ type nativeArgs struct {
 	// or list id depending on the command.
 	positional string
 	// positionals is every non-flag argument in order. reply takes two, and
-	// unbookmark is variadic.
+	// bookmark and unbookmark are variadic.
 	positionals []string
 	count       int
 	json        bool
@@ -457,6 +460,9 @@ var commandUnsupportedFlags = map[string]map[string]bool{
 	"follow":     writeCommandFlags,
 	"unfollow":   writeCommandFlags,
 	"unbookmark": writeCommandFlags,
+	"bookmark":   writeCommandFlags,
+	"block":      writeCommandFlags,
+	"unblock":    writeCommandFlags,
 }
 
 // writeCommandFlags are rejected by every mutating command, so anything beyond
@@ -470,12 +476,18 @@ var writeCommandFlags = map[string]bool{
 // nativeAcceptsFlags reports whether every flag in args is one the native path
 // implements for this command.
 func nativeAcceptsFlags(command string, args []string) bool {
+	return nativeRejectedFlag(command, args) == ""
+}
+
+// nativeRejectedFlag returns the first flag in args the native path does not
+// implement for this command, or "" when it accepts them all.
+func nativeRejectedFlag(command string, args []string) string {
 	unsupported := commandUnsupportedFlags[command]
 	extra := commandExtraFlags[command]
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
 		if arg == "--" {
-			return true
+			return ""
 		}
 		if !strings.HasPrefix(arg, "-") || arg == "-" {
 			continue
@@ -485,23 +497,50 @@ func nativeAcceptsFlags(command string, args []string) bool {
 			name = arg[:eq]
 		}
 		if !nativeSupportedFlags[name] && !extra[name] && !tweetFlagAccepted(command, name) {
-			return false
+			return name
 		}
 		if unsupported[name] {
-			return false
+			return name
 		}
 		if strings.Contains(arg, "=") {
 			if !flagsTakingValue[name] {
-				return false
+				return name
 			}
 		} else if flagsTakingValue[name] {
 			i++
 			if i == len(args) {
-				return false
+				return name
 			}
 		}
 	}
-	return true
+	return ""
+}
+
+// birdyOnlyCommands are native commands bird does not have. The usual escape
+// hatch, falling back to bird, would only produce bird's "unknown command".
+var birdyOnlyCommands = map[string]bool{"bookmark": true, "block": true, "unblock": true}
+
+// birdyOnlyFallbackError explains why a birdy-only command cannot run when the
+// native path declines it: --bird or BIRDY_USE_BIRD was set, or it carries a
+// flag the native path rejects. It returns nil for every other invocation.
+func birdyOnlyFallbackError(args []string) error {
+	for i, arg := range args {
+		switch arg {
+		case "--plain", "--no-emoji", "--no-color":
+			continue
+		}
+		if !birdyOnlyCommands[arg] {
+			return nil
+		}
+		if useBird() {
+			return fmt.Errorf("%s: bird has no %s command, so it cannot run with --bird or BIRDY_USE_BIRD", arg, arg)
+		}
+		if flag := nativeRejectedFlag(arg, args[i+1:]); flag != "" {
+			return fmt.Errorf("%s: %s is not supported, and bird has no %s command", arg, flag, arg)
+		}
+		return nil
+	}
+	return nil
 }
 
 func init() {
@@ -554,11 +593,11 @@ func (route commandCapture) runNative(ctx context.Context, account *store.Accoun
 	// for writes, never act on a truncated request.
 	maxArgs := 0
 	switch command {
-	case "unbookmark":
+	case "bookmark", "unbookmark":
 		maxArgs = len(parsed.positionals)
 	case "reply":
 		maxArgs = 2
-	case "tweet", "follow", "unfollow", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
+	case "tweet", "follow", "unfollow", "block", "unblock", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
 		maxArgs = 1
 	}
 	if len(parsed.positionals) > maxArgs {

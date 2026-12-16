@@ -268,3 +268,23 @@ func TestRunPassthroughRejectsWriteCommandWhenAllAccountsAreReadOnly(t *testing.
 		t.Fatalf("expected no writable accounts error, got %v", err)
 	}
 }
+
+func TestRunPassthroughRefusesBirdForBirdyOnlyCommands(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	writeAccountFixtureFile(t, home, []map[string]any{
+		{"name": "alpha", "auth_token": "token-a", "ct0": "ct0-a"},
+	})
+	t.Setenv("BIRDY_BIRD_PATH", filepath.Join(t.TempDir(), "missing"))
+
+	prevStrategy, prevAccount, prevVerbose, prevBird := strategyFlag, accountFlag, verboseFlag, birdFlag
+	strategyFlag, accountFlag, verboseFlag, birdFlag = "round-robin", "alpha", false, true
+	defer func() {
+		strategyFlag, accountFlag, verboseFlag, birdFlag = prevStrategy, prevAccount, prevVerbose, prevBird
+	}()
+
+	err := runPassthrough(rootCmd, []string{"unblock", "@spammer"})
+	if err == nil || err.Error() != "unblock: bird has no unblock command, so it cannot run with --bird or BIRDY_USE_BIRD" {
+		t.Fatalf("got %v, want the birdy-only refusal", err)
+	}
+}

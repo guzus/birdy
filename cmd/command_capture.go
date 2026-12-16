@@ -101,6 +101,9 @@ func (route commandCapture) run(ctx context.Context, account *store.Account, arg
 	}
 	native := nativeInvocation(args)
 	if native == nil {
+		if err := birdyOnlyFallbackError(args); err != nil {
+			return runner.Result{ExitCode: 1}, "", err.Error(), nil
+		}
 		if route.dial != nil {
 			return runner.Result{ExitCode: 1}, "", "", fmt.Errorf("legacy command requires a VPN bridge")
 		}
