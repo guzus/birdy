@@ -162,6 +162,15 @@ var nativeCommandHelps = map[string]nativeCommandHelp{
 	"unbookmark": {usage: "unbookmark <tweet-id|url>...", examples: []string{
 		`birdy unbookmark 1234567890123456789 9876543210987654321`,
 	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"bookmark": {usage: "bookmark <tweet-id|url>...", examples: []string{
+		`birdy bookmark https://x.com/user/status/1234567890123456789`,
+	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"block": {usage: "block <@handle|user-id>", examples: []string{
+		`birdy block @spammer`,
+	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"unblock": {usage: "unblock <@handle|user-id>", examples: []string{
+		`birdy unblock @spammer`,
+	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
 	"check": {usage: "check", examples: []string{
 		`birdy --account main check`,
 	}, notes: "Inspects the selected account's stored credentials; makes no request."},

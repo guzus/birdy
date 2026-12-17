@@ -77,7 +77,7 @@ const OPERATIONS = [
   'Following', 'Followers',
   // Mutations. CreateFriendship/DestroyFriendship are the GraphQL fallback
   // for follow/unfollow; the REST path is tried first.
-  'CreateTweet', 'CreateFriendship', 'DestroyFriendship', 'DeleteBookmark',
+  'CreateTweet', 'CreateFriendship', 'DestroyFriendship', 'CreateBookmark', 'DeleteBookmark',
   'ListOwnerships', 'ListMemberships', 'Favoriters', 'Retweeters',
   'GenericTimelineById',
   // Carries no feature set of its own; only its hash is needed.

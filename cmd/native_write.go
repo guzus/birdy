@@ -71,19 +71,30 @@ func postedTweetURL(id string) string {
 }
 
 func nativeFollow(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
-	return runFriendship(ctx, c, args, out, "Now following", c.Follow)
+	return runFriendship(ctx, c, args, out, "follow", "Now following", c.Follow)
 }
 
 func nativeUnfollow(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
-	return runFriendship(ctx, c, args, out, "Unfollowed", c.Unfollow)
+	return runFriendship(ctx, c, args, out, "unfollow", "Unfollowed", c.Unfollow)
 }
 
+func nativeBlock(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runFriendship(ctx, c, args, out, "block", "Blocked", c.Block)
+}
+
+func nativeUnblock(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runFriendship(ctx, c, args, out, "unblock", "Unblocked", c.Unblock)
+}
+
+// runFriendship resolves a handle or id and applies one user-to-user action.
+// action names it in the failure ("failed to follow @x"); verb is the success
+// line ("Now following @x"), matching bird's wording for follow/unfollow.
 func runFriendship(
 	ctx context.Context,
 	c *xapi.Client,
 	args nativeArgs,
 	out io.Writer,
-	verb string,
+	action, verb string,
 	act func(context.Context, string) (string, error),
 ) error {
 	userID, display, err := resolveFollowTarget(ctx, c, args.positional)
@@ -93,7 +104,7 @@ func runFriendship(
 
 	canonical, err := act(ctx, userID)
 	if err != nil {
-		return fmt.Errorf("failed to %s %s: %w", strings.ToLower(strings.Fields(verb)[0]), display, err)
+		return fmt.Errorf("failed to %s %s: %w", action, display, err)
 	}
 	if canonical != "" {
 		display = "@" + canonical
@@ -105,7 +116,7 @@ func runFriendship(
 
 // resolveFollowTarget accepts a handle or a numeric id, mirroring bird: a
 // handle is looked up, and an all-digits argument that fails lookup is treated
-// as an id rather than an error.
+// as an id rather than an error. Digits too long to be a handle skip the lookup.
 func resolveFollowTarget(ctx context.Context, c *xapi.Client, raw string) (userID, display string, err error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
@@ -113,6 +124,10 @@ func resolveFollowTarget(ctx context.Context, c *xapi.Client, raw string) (userI
 	}
 
 	numeric := onlyDigits.MatchString(raw)
+	// X handles are at most 15 characters, so longer digits can only be an id.
+	if numeric && len(raw) > 15 {
+		return raw, raw, nil
+	}
 	if handle := xapi.NormalizeHandle(raw); handle != "" {
 		user, lookupErr := c.UserByScreenName(ctx, handle)
 		if lookupErr == nil {
@@ -128,29 +143,45 @@ func resolveFollowTarget(ctx context.Context, c *xapi.Client, raw string) (userI
 	return "", "", fmt.Errorf("invalid username: %s", raw)
 }
 
+// nativeBookmark adds one or more bookmarks. It takes a variadic list like
+// unbookmark and reports each id the same way.
+func nativeBookmark(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runBookmarks(ctx, args, out, "bookmark", "Bookmarked", "add bookmark", c.CreateBookmark)
+}
+
 // nativeUnbookmark removes one or more bookmarks. bird takes a variadic list
 // and reports each separately, continuing past a failure so one bad id does not
 // abandon the rest.
 func nativeUnbookmark(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runBookmarks(ctx, args, out, "unbookmark", "Removed bookmark for", "remove bookmark", c.DeleteBookmark)
+}
+
+func runBookmarks(
+	ctx context.Context,
+	args nativeArgs,
+	out io.Writer,
+	command, done, failed string,
+	act func(context.Context, string) error,
+) error {
 	if len(args.positionals) == 0 {
-		return fmt.Errorf("unbookmark: missing tweet id or url")
+		return fmt.Errorf("%s: missing tweet id or url", command)
 	}
 
-	var failures unbookmarkFailures
+	failures := bookmarkFailures{action: failed}
 	for _, ref := range args.positionals {
 		id, err := tweet.ExtractTweetID(ref)
 		if err != nil {
 			failures.messages = append(failures.messages, fmt.Sprintf("%s: %v", ref, err))
 			continue
 		}
-		if err := c.DeleteBookmark(ctx, id); err != nil {
+		if err := act(ctx, id); err != nil {
 			failures.messages = append(failures.messages, fmt.Sprintf("%s: %v", id, err))
 			if xapi.IsRateLimited(err) {
 				failures.rateLimit = err
 			}
 			continue
 		}
-		fmt.Fprintf(out, "%s Removed bookmark for %s\n", status("ok", "✅", "OK:", args), id)
+		fmt.Fprintf(out, "%s %s %s\n", status("ok", "✅", "OK:", args), done, id)
 	}
 
 	if len(failures.messages) > 0 {
@@ -160,12 +191,13 @@ func nativeUnbookmark(ctx context.Context, c *xapi.Client, args nativeArgs, out 
 }
 
 // Keep each item's diagnostic while exposing a rate limit on any item to account rotation.
-type unbookmarkFailures struct {
+type bookmarkFailures struct {
+	action    string
 	messages  []string
 	rateLimit error
 }
 
-func (e *unbookmarkFailures) Error() string {
-	return "failed to remove bookmark for " + strings.Join(e.messages, "; ")
+func (e *bookmarkFailures) Error() string {
+	return "failed to " + e.action + " for " + strings.Join(e.messages, "; ")
 }
-func (e *unbookmarkFailures) Unwrap() error { return e.rateLimit }
+func (e *bookmarkFailures) Unwrap() error { return e.rateLimit }

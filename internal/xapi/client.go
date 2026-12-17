@@ -101,6 +101,8 @@ type Client struct {
 
 	// friendshipEndpoints overrides the v1.1 follow/unfollow URLs. Tests only.
 	friendshipEndpoints []string
+	// blockEndpoints overrides the v1.1 block/unblock URLs. Tests only.
+	blockEndpoints []string
 	// userListRESTPaths overrides the v1.1 followers/friends URLs. Tests only.
 	userListRESTPaths []string
 }
@@ -129,6 +131,12 @@ func NewClient(creds Credentials) (*Client, error) {
 // Intended for tests; production callers should leave the defaults in place.
 func (c *Client) SetFriendshipEndpoints(endpoints []string) {
 	c.friendshipEndpoints = endpoints
+}
+
+// SetBlockEndpoints overrides the v1.1 block/unblock URLs.
+// Intended for tests; production callers should leave the defaults in place.
+func (c *Client) SetBlockEndpoints(endpoints []string) {
+	c.blockEndpoints = endpoints
 }
 
 // SetUserListRESTPaths overrides the v1.1 followers/friends list URLs.

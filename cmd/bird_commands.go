@@ -199,6 +199,8 @@ func init() {
 	birdCmds := []struct{ use, short string }{
 		{"about", "Get account information for a user"},
 		{"activity", "Get tweet activity users and quote posts"},
+		{"block", "Block a user"},
+		{"bookmark", "Add a tweet to bookmarks"},
 		{"bookmarks", "Get your bookmarked tweets"},
 		{"check", "Check credential availability"},
 		{"follow", "Follow a user"},
@@ -219,6 +221,7 @@ func init() {
 		{"trend", "Get the posts under a news story"},
 		{"trending", "Alias for news"},
 		{"tweet", "Post a new tweet"},
+		{"unblock", "Unblock a user"},
 		{"unbookmark", "Remove a tweet from bookmarks"},
 		{"unfollow", "Unfollow a user"},
 		{"user-tweets", "Get tweets for a user"},
