@@ -86,6 +86,14 @@ func nativeUnblock(ctx context.Context, c *xapi.Client, args nativeArgs, out io.
 	return runFriendship(ctx, c, args, out, "unblock", "Unblocked", c.Unblock)
 }
 
+func nativeMute(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runFriendship(ctx, c, args, out, "mute", "Muted", c.Mute)
+}
+
+func nativeUnmute(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return runFriendship(ctx, c, args, out, "unmute", "Unmuted", c.Unmute)
+}
+
 // runFriendship resolves a handle or id and applies one user-to-user action.
 // action names it in the failure ("failed to follow @x"); verb is the success
 // line ("Now following @x"), matching bird's wording for follow/unfollow.

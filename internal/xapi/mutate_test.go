@@ -196,7 +196,7 @@ func TestCreateBookmarkSurfaces200Errors(t *testing.T) {
 	}
 }
 
-func TestBlockAndUnblockPostTheUserID(t *testing.T) {
+func TestBlockAndMutePostTheUserID(t *testing.T) {
 	cases := []struct {
 		name string
 		act  func(*Client) (string, error)
@@ -204,6 +204,8 @@ func TestBlockAndUnblockPostTheUserID(t *testing.T) {
 	}{
 		{"block", func(c *Client) (string, error) { return c.Block(context.Background(), "42") }, "/blocks/create.json"},
 		{"unblock", func(c *Client) (string, error) { return c.Unblock(context.Background(), "42") }, "/blocks/destroy.json"},
+		{"mute", func(c *Client) (string, error) { return c.Mute(context.Background(), "42") }, "/mutes/users/create.json"},
+		{"unmute", func(c *Client) (string, error) { return c.Unmute(context.Background(), "42") }, "/mutes/users/destroy.json"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -215,6 +217,7 @@ func TestBlockAndUnblockPostTheUserID(t *testing.T) {
 				w.Write([]byte(`{"id_str":"42","screen_name":"Spammer"}`))
 			})
 			c.SetBlockEndpoints([]string{c.baseURL + tc.path})
+			c.SetMuteEndpoints([]string{c.baseURL + tc.path})
 
 			name, err := tc.act(c)
 			if err != nil {

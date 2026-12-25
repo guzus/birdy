@@ -44,6 +44,9 @@ func runPassthrough(cmd *cobra.Command, args []string) error {
 			return err
 		}
 	} else {
+		if err := requireAccountForOwnList(args, st.List()); err != nil {
+			return err
+		}
 		strat, err := rotation.ParseStrategy(strategyFlag)
 		if err != nil {
 			return err
@@ -163,6 +166,29 @@ func runPassthrough(cmd *cobra.Command, args []string) error {
 		os.Exit(res.ExitCode)
 	}
 	return nil
+}
+
+// ownListCommands answer from a list that differs per account, so letting
+// rotation choose would return somebody else's answer without saying so, and a
+// --cursor from one account means nothing to the next. Every caller that picks
+// an account by rotation checks this first.
+var ownListCommands = map[string]bool{"blocked": true, "muted": true}
+
+func requireAccountForOwnList(args []string, accounts []store.Account) error {
+	command := firstBirdCommand(args)
+	if !ownListCommands[command] || helpRequested(args) {
+		return nil
+	}
+	var names []string
+	for _, account := range accounts {
+		if !account.Disabled {
+			names = append(names, account.Name)
+		}
+	}
+	if len(names) < 2 {
+		return nil
+	}
+	return fmt.Errorf("%s: each account has its own list; choose one with --account (%s)", command, strings.Join(names, ", "))
 }
 
 // vpnDialer resolves the configured SOCKS5 exit into a Go dialer.

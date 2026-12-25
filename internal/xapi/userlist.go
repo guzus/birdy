@@ -68,6 +68,17 @@ func (c *Client) FollowersPage(ctx context.Context, userID string, count int, cu
 	return c.fetchUserList(ctx, "Followers", followersRESTPaths, userID, cursor, count, count)
 }
 
+// Blocked returns accounts the authenticated account blocks. X serves this list
+// only to its owner, so there is no user id to pass.
+func (c *Client) Blocked(ctx context.Context, count int, cursor string) (*UserListPage, error) {
+	return c.userListViaREST(ctx, c.restPaths(blockedRESTPaths), "", count, cursor)
+}
+
+// Muted returns accounts the authenticated account mutes.
+func (c *Client) Muted(ctx context.Context, count int, cursor string) (*UserListPage, error) {
+	return c.userListViaREST(ctx, c.restPaths(mutedRESTPaths), "", count, cursor)
+}
+
 func (c *Client) fetchUserList(ctx context.Context, operation string, paths []string, userID, cursor string, graphCount, restCount int) (*UserListPage, error) {
 	page, err := c.userList(ctx, operation, userID, graphCount, cursor)
 	if err == nil || IsRateLimited(err) || !isStaleQueryID(err) {
@@ -563,14 +574,25 @@ var (
 		"https://x.com/i/api/1.1/friends/list.json",
 		"https://api.twitter.com/1.1/friends/list.json",
 	}
+	blockedRESTPaths = []string{
+		"https://x.com/i/api/1.1/blocks/list.json",
+		"https://api.twitter.com/1.1/blocks/list.json",
+	}
+	mutedRESTPaths = []string{
+		"https://x.com/i/api/1.1/mutes/users/list.json",
+		"https://api.twitter.com/1.1/mutes/users/list.json",
+	}
 )
 
 func (c *Client) userListViaREST(ctx context.Context, endpoints []string, userID string, count int, cursor string) (*UserListPage, error) {
 	form := url.Values{
-		"user_id":               {userID},
 		"count":                 {strconv.Itoa(count)},
 		"skip_status":           {"true"},
 		"include_user_entities": {"false"},
+	}
+	// Blocks and mutes always belong to the session, so they carry no user_id.
+	if userID != "" {
+		form.Set("user_id", userID)
 	}
 	if cursor != "" {
 		form.Set("cursor", cursor)
@@ -581,7 +603,8 @@ func (c *Client) userListViaREST(ctx context.Context, endpoints []string, userID
 		body, err := c.get(ctx, base+"?"+form.Encode())
 		if err != nil {
 			lastErr = err
-			if IsRateLimited(err) {
+			// The next host would only bury the answer that matters.
+			if IsRateLimited(err) || IsAccountLocked(err) {
 				return nil, err
 			}
 			continue

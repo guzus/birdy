@@ -77,6 +77,7 @@ func TestBirdyOnlyCommandsDoNotFallBackToBird(t *testing.T) {
 	}{
 		{[]string{"block", "@spammer", "--json"}, "block: --json is not supported, and bird has no block command"},
 		{[]string{"--plain", "unblock", "@spammer", "--media", "x.png"}, "unblock: --media is not supported, and bird has no unblock command"},
+		{[]string{"muted", "--user", "1"}, "muted: --user is not supported, and bird has no muted command"},
 		{[]string{"bookmark", "1900000000000000001", "-n", "5"}, "bookmark: -n is not supported, and bird has no bookmark command"},
 	} {
 		res, _, stderr, err := runCommandCapture(t.Context(), account, tc.argv)

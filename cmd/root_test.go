@@ -116,7 +116,7 @@ func TestUnknownLeadingFlagIsAnError(t *testing.T) {
 // the left-shift promoted `tweet` — the intended command's first positional —
 // into args[0], re-dispatching a `search` onto the real write command.
 func TestUnknownLeadingFlagCannotRerouteToAWriteCommand(t *testing.T) {
-	for _, verb := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
+	for _, verb := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock", "mute", "unmute"} {
 		t.Run(verb, func(t *testing.T) {
 			got, err := runCLI(t, "--json", "search", verb, "payload")
 			if err == nil {

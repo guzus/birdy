@@ -204,7 +204,7 @@ in the host's Go process. For a command response with HTTP `200`, inspect
 `exit_code` for success. For chat, HTTP `200` can still contain an SSE `error`
 before `done`.
 Write commands are **not idempotent**: never automatically retry `tweet`,
-`reply`, `follow`, `unfollow`, `bookmark`, `unbookmark`, `block`, or `unblock`. Set `BIRDY_READ_ONLY=1` for a
+`reply`, `follow`, `unfollow`, `bookmark`, `unbookmark`, `block`, `unblock`, `mute`, or `unmute`. Set `BIRDY_READ_ONLY=1` for a
 public research deployment.
 
 The Chrome harness endpoint is a separate security boundary. It never accepts
@@ -863,7 +863,7 @@ birdy account update <name> --read-write
 birdy account remove <name>     # Remove an account
 ```
 
-Use `--read-only` on add or update to keep a specific account available for reads while blocking mutating bird commands like `tweet`, `reply`, `follow`, `unfollow`, `bookmark`, `unbookmark`, `block`, and `unblock`. Use `--read-write` to lift that restriction.
+Use `--read-only` on add or update to keep a specific account available for reads while blocking mutating bird commands like `tweet`, `reply`, `follow`, `unfollow`, `bookmark`, `unbookmark`, `block`, `unblock`, `mute`, and `unmute`. Use `--read-write` to lift that restriction.
 
 ## Rotation strategies
 
@@ -902,6 +902,7 @@ birdy serves these commands itself, in Go, with no Node.js and no `bird` binary:
 `read` `thread` `replies` `search` `home` `user-tweets` `bookmarks`
 `list-timeline` `whoami` `about` `likes` `followers` `following`
 `tweet` `reply` `follow` `unfollow` `bookmark` `unbookmark` `block` `unblock`
+`blocked` `mute` `unmute` `muted`
 `check` `mentions` `query-ids` `lists` `activity` `news` (also available as
 `trending`) `trend`
 
@@ -933,7 +934,7 @@ a separate resolver with a different cache and a different override mechanism
 (`BIRDY_<OPERATION>_QUERY_ID`). Printing bird's shape would describe a file
 birdy never reads. See [`COMPATIBILITY.md`](COMPATIBILITY.md).
 
-Posting, replying, following, bookmarking and blocking are served natively, and
+Posting, replying, following, bookmarking, blocking and muting are served natively, and
 they inherit the same guards as the bird path: `BIRDY_READ_ONLY=1` and per-account
 `read_only` are enforced before the engine is chosen, so making a command
 native is never a way around them. None of the write commands retry — a
@@ -941,14 +942,27 @@ timed-out post may have landed, and a duplicate is worse than a reported
 failure. Media upload is not implemented, so a post carrying `--media` still
 falls back to bird rather than silently dropping the attachment.
 
-`bookmark`, `block` and `unblock` have no bird counterpart. `bookmark` takes one
-or more tweet ids or URLs, like `unbookmark`; `block` and `unblock` take a
+`bookmark`, `block`, `unblock`, `mute` and `unmute` have no bird counterpart. `bookmark` takes one
+or more tweet ids or URLs, like `unbookmark`; the others take a
 handle or numeric user id, like `follow`:
 
 ```bash
 birdy bookmark https://x.com/user/status/1234567890123456789
 birdy block @spammer
 birdy unblock 1876543210987654321
+birdy mute @noisy
+```
+
+`blocked` and `muted` list the users an account blocks or mutes. They are also
+birdy-only, and take the paging flags `followers` does. Each account has its own
+lists, so with several accounts enabled they require `--account` instead of
+rotating. `multi-fetch` needs it too, and a daemon serves them only when started
+as `birdy --account <name> daemon`. `--all` fetches 200 users a page unless `-n`
+says otherwise:
+
+```bash
+birdy --account main blocked -n 50
+birdy --account main muted --all --json
 ```
 
 `whoami` resolves the account behind the current credentials, which is also what

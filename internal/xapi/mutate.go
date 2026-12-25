@@ -266,6 +266,28 @@ func (c *Client) blockViaREST(ctx context.Context, userID, action string) (strin
 	return c.userActionViaREST(ctx, endpoints, userID, classifyBlockError)
 }
 
+// Mute mutes a user by numeric id. It returns the canonical screen name when
+// X reports one. Like Block it has no GraphQL fallback.
+func (c *Client) Mute(ctx context.Context, userID string) (string, error) {
+	return c.muteViaREST(ctx, userID, "create")
+}
+
+// Unmute unmutes a user by numeric id.
+func (c *Client) Unmute(ctx context.Context, userID string) (string, error) {
+	return c.muteViaREST(ctx, userID, "destroy")
+}
+
+func (c *Client) muteViaREST(ctx context.Context, userID, action string) (string, error) {
+	endpoints := c.muteEndpoints
+	if endpoints == nil {
+		endpoints = []string{
+			"https://x.com/i/api/1.1/mutes/users/" + action + ".json",
+			"https://api.twitter.com/1.1/mutes/users/" + action + ".json",
+		}
+	}
+	return c.userActionViaREST(ctx, endpoints, userID, classifyBlockError)
+}
+
 // userActionViaREST posts a v1.1 user_id form to each endpoint in turn and
 // returns the screen name from the first that answers. classify decodes X's
 // error envelope; an envelope it can decode ends the attempt there, and only
@@ -354,9 +376,9 @@ func decodedRESTError(orig *APIError, code int, message string, terminal bool) *
 // "Cannot find specified user" variant. Either means the id does not exist.
 const codeNoSuchUser = 50
 
-// classifyBlockError is classifyFriendshipError for blocks/create and
-// blocks/destroy. It decodes no "already in that state" code: none is known for
-// blocks, so any other error is reported as X worded it.
+// classifyBlockError is classifyFriendshipError for the block and mute
+// endpoints. It decodes no "already in that state" code: none is confirmed for
+// them, so any other error is reported as X worded it.
 func classifyBlockError(apiErr *APIError) *APIError {
 	var payload struct {
 		Errors []struct {
