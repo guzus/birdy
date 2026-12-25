@@ -46,6 +46,10 @@ var nativeCommands = map[string]func(context.Context, *xapi.Client, nativeArgs, 
 	"bookmark":      nativeBookmark,
 	"block":         nativeBlock,
 	"unblock":       nativeUnblock,
+	"blocked":       nativeBlocked,
+	"mute":          nativeMute,
+	"unmute":        nativeUnmute,
+	"muted":         nativeMuted,
 	"check":         nativeCheck,
 	"mentions":      nativeMentions,
 	"query-ids":     nativeQueryIDs,
@@ -121,11 +125,14 @@ type nativeArgs struct {
 	latest bool
 	// user is what --user carried. followers/following take a numeric account
 	// id here; mentions takes a handle. The commands interpret it themselves.
-	user      string
-	userSet   bool
-	all       bool
-	cursor    string
-	maxPages  int
+	user     string
+	userSet  bool
+	all      bool
+	cursor   string
+	maxPages int
+	// walkToEnd makes --all follow every cursor. followers and following stop
+	// at a page with nothing new, as bird does.
+	walkToEnd bool
 	pagingErr error
 	// memberOf switches `lists` from owned lists to memberships.
 	memberOf bool
@@ -420,6 +427,8 @@ var commandExtraFlags = map[string]map[string]bool{
 	"home":      {"--latest": true},
 	"followers": {"--user": true, "--all": true, "--max-pages": true, "--cursor": true},
 	"following": {"--user": true, "--all": true, "--max-pages": true, "--cursor": true},
+	"blocked":   {"--all": true, "--max-pages": true, "--cursor": true},
+	"muted":     {"--all": true, "--max-pages": true, "--cursor": true},
 	// mentions also takes --user, but as a handle rather than a numeric id.
 	"mentions": {"--user": true, "-u": true},
 	"lists":    {"--member-of": true},
@@ -463,6 +472,8 @@ var commandUnsupportedFlags = map[string]map[string]bool{
 	"bookmark":   writeCommandFlags,
 	"block":      writeCommandFlags,
 	"unblock":    writeCommandFlags,
+	"mute":       writeCommandFlags,
+	"unmute":     writeCommandFlags,
 }
 
 // writeCommandFlags are rejected by every mutating command, so anything beyond
@@ -518,7 +529,10 @@ func nativeRejectedFlag(command string, args []string) string {
 
 // birdyOnlyCommands are native commands bird does not have. The usual escape
 // hatch, falling back to bird, would only produce bird's "unknown command".
-var birdyOnlyCommands = map[string]bool{"bookmark": true, "block": true, "unblock": true}
+var birdyOnlyCommands = map[string]bool{
+	"bookmark": true, "block": true, "unblock": true, "blocked": true,
+	"mute": true, "unmute": true, "muted": true,
+}
 
 // birdyOnlyFallbackError explains why a birdy-only command cannot run when the
 // native path declines it: --bird or BIRDY_USE_BIRD was set, or it carries a
@@ -597,7 +611,7 @@ func (route commandCapture) runNative(ctx context.Context, account *store.Accoun
 		maxArgs = len(parsed.positionals)
 	case "reply":
 		maxArgs = 2
-	case "tweet", "follow", "unfollow", "block", "unblock", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
+	case "tweet", "follow", "unfollow", "block", "unblock", "mute", "unmute", "read", "thread", "replies", "search", "user-tweets", "list-timeline", "about", "activity", "trend":
 		maxArgs = 1
 	}
 	if len(parsed.positionals) > maxArgs {

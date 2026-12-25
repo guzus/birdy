@@ -15,6 +15,8 @@ var readOnlyBlockedBirdCommands = map[string]struct{}{
 	"bookmark":   {},
 	"block":      {},
 	"unblock":    {},
+	"mute":       {},
+	"unmute":     {},
 }
 
 func isMutatingBirdCommand(args []string) (bool, string) {

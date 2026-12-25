@@ -155,6 +155,9 @@ func runDaemon(cmd *cobra.Command, _ []string) error {
 			}
 			return acc, nil
 		}
+		if err := requireAccountForOwnList(args, st.List()); err != nil {
+			return nil, fmt.Errorf("%w; start the daemon as `birdy --account <name> daemon`", err)
+		}
 		// Concurrent requests share one rotation cursor.
 		rotationMu.Lock()
 		defer rotationMu.Unlock()

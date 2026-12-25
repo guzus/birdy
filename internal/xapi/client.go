@@ -103,7 +103,9 @@ type Client struct {
 	friendshipEndpoints []string
 	// blockEndpoints overrides the v1.1 block/unblock URLs. Tests only.
 	blockEndpoints []string
-	// userListRESTPaths overrides the v1.1 followers/friends URLs. Tests only.
+	// muteEndpoints overrides the v1.1 mute/unmute URLs. Tests only.
+	muteEndpoints []string
+	// userListRESTPaths overrides the v1.1 user-list URLs. Tests only.
 	userListRESTPaths []string
 }
 
@@ -139,7 +141,14 @@ func (c *Client) SetBlockEndpoints(endpoints []string) {
 	c.blockEndpoints = endpoints
 }
 
-// SetUserListRESTPaths overrides the v1.1 followers/friends list URLs.
+// SetMuteEndpoints overrides the v1.1 mute/unmute URLs.
+// Intended for tests; production callers should leave the defaults in place.
+func (c *Client) SetMuteEndpoints(endpoints []string) {
+	c.muteEndpoints = endpoints
+}
+
+// SetUserListRESTPaths overrides the v1.1 followers, friends, blocks and mutes
+// list URLs.
 // Intended for tests; production callers should leave the defaults in place.
 func (c *Client) SetUserListRESTPaths(paths []string) {
 	c.userListRESTPaths = paths

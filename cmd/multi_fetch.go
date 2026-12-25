@@ -342,6 +342,9 @@ func runMultiFetch(cmd *cobra.Command, _ []string) error {
 				return err
 			}
 		} else {
+			if err := requireAccountForOwnList(op.Args, accountsSnapshot); err != nil {
+				return fmt.Errorf("op %q: %w", op.ID, err)
+			}
 			eligible := accountsSnapshot
 			if mutating {
 				eligible = filterWritableAccounts(accountsSnapshot)

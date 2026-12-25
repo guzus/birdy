@@ -21,21 +21,61 @@ func nativeFollowing(ctx context.Context, c *xapi.Client, args nativeArgs, out i
 	return renderUserList(ctx, c, args, out, c.FollowingPage)
 }
 
+// maxUserListPage is the page size --all asks for. X accepts it on both lists.
+const maxUserListPage = 200
+
+func nativeBlocked(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return renderOwnUserList(ctx, args, out, c.Blocked)
+}
+
+func nativeMuted(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer) error {
+	return renderOwnUserList(ctx, args, out, c.Muted)
+}
+
+// renderOwnUserList serves the lists X shows only to their owner. There is no
+// user id to resolve, which saves the lookup followers and following need.
+//
+// --all asks for full pages unless told otherwise: at the usual 20 a page, a
+// long block list would hit the rate limit before it finished.
+func renderOwnUserList(ctx context.Context, args nativeArgs, out io.Writer, fetch func(context.Context, int, string) (*xapi.UserListPage, error)) error {
+	if err := args.checkPaging(); err != nil {
+		return err
+	}
+	if args.all && !args.countSet {
+		args.count = maxUserListPage
+	}
+	args.walkToEnd = true
+	return renderUserPages(ctx, args, out, "", func(ctx context.Context, _ string, count int, cursor string) (*xapi.UserListPage, error) {
+		return fetch(ctx, count, cursor)
+	})
+}
+
 type userListFetcher func(context.Context, string, int, string) (*xapi.UserListPage, error)
 
 func renderUserList(ctx context.Context, c *xapi.Client, args nativeArgs, out io.Writer, fetch userListFetcher) error {
+	if err := args.checkPaging(); err != nil {
+		return err
+	}
+	userID, err := resolveUserID(ctx, c, args.user)
+	if err != nil {
+		return err
+	}
+	return renderUserPages(ctx, args, out, userID, fetch)
+}
+
+func (args nativeArgs) checkPaging() error {
 	if args.pagingErr != nil {
 		return args.pagingErr
 	}
 	if args.maxPages > 0 && !args.all {
 		return fmt.Errorf("--max-pages requires --all.")
 	}
-	userID, err := resolveUserID(ctx, c, args.user)
-	if err != nil {
-		return err
-	}
+	return nil
+}
 
+func renderUserPages(ctx context.Context, args nativeArgs, out io.Writer, userID string, fetch userListFetcher) error {
 	var page *xapi.UserListPage
+	var err error
 	if args.all {
 		page, err = fetchAllListedUsers(ctx, fetch, userID, args)
 	} else {
@@ -76,6 +116,7 @@ func renderUserList(ctx context.Context, c *xapi.Client, args nativeArgs, out io
 func fetchAllListedUsers(ctx context.Context, fetch userListFetcher, userID string, args nativeArgs) (*xapi.UserListPage, error) {
 	result := &xapi.UserListPage{}
 	seenUsers := make(map[string]bool)
+	seenCursors := map[string]bool{args.cursor: true}
 	cursor := args.cursor
 	for n := 1; ; n++ {
 		if !args.json {
@@ -92,7 +133,17 @@ func fetchAllListedUsers(ctx context.Context, fetch userListFetcher, userID stri
 				result.Users = append(result.Users, user)
 			}
 		}
-		if page.NextCursor == "" || page.NextCursor == cursor || len(result.Users) == before {
+		if page.NextCursor == "" {
+			return result, nil
+		}
+		if args.walkToEnd {
+			// A page can come back empty with more behind it. Only a cursor
+			// that loops is a dead end, and then the list is not complete.
+			if seenCursors[page.NextCursor] {
+				return nil, fmt.Errorf("X repeated a page cursor after %d users, so the list is incomplete", len(result.Users))
+			}
+			seenCursors[page.NextCursor] = true
+		} else if page.NextCursor == cursor || len(result.Users) == before {
 			return result, nil
 		}
 		if n == args.maxPages {

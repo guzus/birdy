@@ -203,7 +203,7 @@ func TestNativeUnbookmarkRequiresAnID(t *testing.T) {
 // invocations fall back rather than being answered differently. --media
 // matters most: birdy has no upload path and must never drop it silently.
 func TestWriteCommandsRejectUnsupportedFlags(t *testing.T) {
-	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
+	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock", "mute", "unmute"} {
 		if nativeAcceptsFlags(command, []string{"--json"}) {
 			t.Errorf("%s should not accept --json natively", command)
 		}
@@ -220,7 +220,7 @@ func TestWriteCommandsRejectUnsupportedFlags(t *testing.T) {
 // covers the native path too. This pins that: making a write native must never
 // be a way around BIRDY_READ_ONLY or a read_only account.
 func TestReadOnlyGateCoversNativeWrites(t *testing.T) {
-	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
+	for _, command := range []string{"tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock", "mute", "unmute"} {
 		if !nativeSupports(command) {
 			t.Fatalf("%s is expected to be native by now", command)
 		}
@@ -370,7 +370,7 @@ func blockServer(t *testing.T, blockStatus int, blockBody string) (*xapi.Client,
 	return c, srv.URL, &paths, &forms
 }
 
-func TestNativeBlockAndUnblockResolveTheHandle(t *testing.T) {
+func TestNativeBlockAndMuteResolveTheHandle(t *testing.T) {
 	cases := []struct {
 		command string
 		run     func(context.Context, *xapi.Client, nativeArgs, io.Writer) error
@@ -379,11 +379,14 @@ func TestNativeBlockAndUnblockResolveTheHandle(t *testing.T) {
 	}{
 		{"block", nativeBlock, "/blocks/create.json", "✅ Blocked @Spammer\n"},
 		{"unblock", nativeUnblock, "/blocks/destroy.json", "✅ Unblocked @Spammer\n"},
+		{"mute", nativeMute, "/mutes/users/create.json", "✅ Muted @Spammer\n"},
+		{"unmute", nativeUnmute, "/mutes/users/destroy.json", "✅ Unmuted @Spammer\n"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.command, func(t *testing.T) {
 			c, base, paths, forms := blockServer(t, 200, `{"id_str":"42","screen_name":"Spammer"}`)
 			c.SetBlockEndpoints([]string{base + tc.path})
+			c.SetMuteEndpoints([]string{base + tc.path})
 
 			var buf bytes.Buffer
 			args := nativeArgs{emoji: true, command: tc.command, positional: "@spammer", positionals: []string{"@spammer"}}

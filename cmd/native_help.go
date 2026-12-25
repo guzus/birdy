@@ -96,6 +96,8 @@ var flagDocs = []flagSpec{
 // usage strings come from rootCmd so the two never drift.
 var globalFlagNames = []string{"account", "strategy", "verbose", "vpn", "vpn-server", "bird"}
 
+const ownListNotes = "Each account has its own list, so --account is required when several accounts are enabled. --all fetches 200 users a page unless -n says otherwise. A failed page fails the whole run, so read a very long list in parts with --max-pages and --cursor."
+
 // nativeCommandHelp is the per-command text: what the positionals are, and
 // one or two invocations that work as typed.
 type nativeCommandHelp struct {
@@ -171,6 +173,20 @@ var nativeCommandHelps = map[string]nativeCommandHelp{
 	"unblock": {usage: "unblock <@handle|user-id>", examples: []string{
 		`birdy unblock @spammer`,
 	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"mute": {usage: "mute <@handle|user-id>", examples: []string{
+		`birdy mute @noisy`,
+	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"unmute": {usage: "unmute <@handle|user-id>", examples: []string{
+		`birdy unmute @noisy`,
+	}, notes: "Blocked under BIRDY_READ_ONLY=1 and on read-only accounts."},
+	"blocked": {usage: "blocked", examples: []string{
+		`birdy --account main blocked -n 50`,
+		`birdy --account main blocked --all --json`,
+	}, notes: ownListNotes},
+	"muted": {usage: "muted", examples: []string{
+		`birdy --account main muted -n 50`,
+		`birdy --account main muted --all --json`,
+	}, notes: ownListNotes},
 	"check": {usage: "check", examples: []string{
 		`birdy --account main check`,
 	}, notes: "Inspects the selected account's stored credentials; makes no request."},

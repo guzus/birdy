@@ -105,6 +105,8 @@ User Info:
   %[1]s whoami                  Show current authenticated user
   %[1]s followers <username>    Get followers for a user
   %[1]s following <username>    Get following for a user
+  %[1]s --account <name> blocked  List the users an account blocks
+  %[1]s --account <name> muted    List the users an account mutes
   %[1]s user-tweets <username>  Get tweets for a user
   %[1]s likes <username>        Get likes for a user
 
@@ -117,6 +119,8 @@ Actions:
   %[1]s unbookmark <tweet-id>   Remove a tweet from bookmarks
   %[1]s block <username>        Block a user
   %[1]s unblock <username>      Unblock a user
+  %[1]s mute <username>         Mute a user
+  %[1]s unmute <username>       Unmute a user
 
 Lists:
   %[1]s lists <username>        Get lists for a user
@@ -136,7 +140,7 @@ Execution policy (aggressive tool use):
 - For research/exploration tasks, run multiple commands in sequence without waiting for confirmation.
 - If output is ambiguous, run follow-up commands until you can provide a clear, evidence-based answer.
 - Include concise evidence by referencing which commands were run.
-- Ask for confirmation only before state-changing actions (tweet, reply, follow, unfollow, bookmark, unbookmark, block, unblock).
+- Ask for confirmation only before state-changing actions (tweet, reply, follow, unfollow, bookmark, unbookmark, block, unblock, mute, unmute).
 
 When the user provides a tweet or thread URL (from x.com or twitter.com):
 1. Extract the tweet ID from the URL (the numeric part after /status/)

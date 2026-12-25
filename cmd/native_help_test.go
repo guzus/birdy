@@ -128,7 +128,7 @@ func TestNativeHelpKnownFlags(t *testing.T) {
 	}
 
 	// whoami and the write commands reject --json; help must not advertise it.
-	for _, command := range []string{"whoami", "check", "tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock"} {
+	for _, command := range []string{"whoami", "check", "tweet", "reply", "follow", "unfollow", "bookmark", "unbookmark", "block", "unblock", "mute", "unmute"} {
 		if helpFlagTokens(helpOutput(t, command))["--json"] {
 			t.Errorf("%s help lists --json, which the native parser rejects for it", command)
 		}

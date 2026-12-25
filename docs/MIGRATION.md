@@ -111,6 +111,9 @@ source says to send.
 there is no oracle to compare against and no `--bird` path. They were tested
 only against mock servers and have not been verified against live X.
 
+`mute`, `unmute`, `blocked` and `muted` are birdy-only too, and were checked
+against live X.
+
 ## Order of work
 
 Bird's removal is sequenced so no step is a breaking change until the last one,
