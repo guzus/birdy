@@ -45,6 +45,8 @@ type Config struct {
 	Concurrency int
 	// CacheTTL enables the in-memory cache when > 0. Zero disables cache.
 	CacheTTL time.Duration
+	// Cacheable optionally excludes commands from both cache lookup and storage.
+	Cacheable func([]string) bool
 }
 
 // Server is an HTTP daemon. Construct it with NewServer and call Serve.
@@ -251,7 +253,8 @@ func (s *Server) handleRun(w http.ResponseWriter, r *http.Request) {
 	// Optional cache lookup BEFORE acquiring the semaphore. Cache hits
 	// don't run bird and don't compete for the concurrency budget.
 	var cacheKey string
-	if s.cache != nil {
+	cacheable := s.cache != nil && (s.cfg.Cacheable == nil || s.cfg.Cacheable(req.Args))
+	if cacheable {
 		cacheKey = keyForArgs(req.Args)
 		if e, ok := s.cache.get(cacheKey); ok {
 			s.cacheHits.Add(1)
@@ -293,7 +296,7 @@ func (s *Server) handleRun(w http.ResponseWriter, r *http.Request) {
 
 	// Only cache successful results. Caching transient bird errors would
 	// pin the daemon to a broken state from the agent's perspective.
-	if s.cache != nil && exitCode == 0 {
+	if cacheable && exitCode == 0 {
 		s.cache.set(cacheKey, exitCode, stdout, stderr)
 	}
 

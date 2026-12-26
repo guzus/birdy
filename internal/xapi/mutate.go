@@ -278,14 +278,13 @@ func (c *Client) Unmute(ctx context.Context, userID string) (string, error) {
 }
 
 func (c *Client) muteViaREST(ctx context.Context, userID, action string) (string, error) {
-	endpoints := c.muteEndpoints
-	if endpoints == nil {
-		endpoints = []string{
-			"https://x.com/i/api/1.1/mutes/users/" + action + ".json",
-			"https://api.twitter.com/1.1/mutes/users/" + action + ".json",
-		}
+	// An inconclusive response may still have changed the mute state.
+	// Never replay the POST on a second host.
+	endpoint := c.muteEndpoint
+	if endpoint == "" {
+		endpoint = "https://x.com/i/api/1.1/mutes/users/" + action + ".json"
 	}
-	return c.userActionViaREST(ctx, endpoints, userID, classifyBlockError)
+	return c.userActionViaREST(ctx, []string{endpoint}, userID, classifyBlockError)
 }
 
 // userActionViaREST posts a v1.1 user_id form to each endpoint in turn and
@@ -303,6 +302,8 @@ func (c *Client) userActionViaREST(ctx context.Context, endpoints []string, user
 		}
 		c.setHeaders(req)
 		req.Header.Set("content-type", "application/x-www-form-urlencoded")
+		// Prevent net/http from replaying the form on a 307 or 308 redirect.
+		req.GetBody = nil
 
 		body, err := c.do(req)
 		if err != nil {
@@ -311,7 +312,7 @@ func (c *Client) userActionViaREST(ctx context.Context, endpoints []string, user
 				if decoded := classify(apiErr); decoded != nil {
 					// codeAlreadyInState means the requested end state already
 					// holds, which is success for an idempotent verb.
-					if decoded.Code == codeAlreadyInState {
+					if decoded.Terminal && decoded.Code == codeAlreadyInState {
 						return "", nil
 					}
 					return "", decoded
@@ -325,9 +326,12 @@ func (c *Client) userActionViaREST(ctx context.Context, endpoints []string, user
 			continue
 		}
 		var payload struct {
+			IDStr      string `json:"id_str"`
 			ScreenName string `json:"screen_name"`
 		}
-		_ = json.Unmarshal(body, &payload)
+		if json.Unmarshal(body, &payload) != nil || (payload.ScreenName == "" && payload.IDStr == "") {
+			return "", &APIError{Message: "user action returned no recognizable user", Terminal: true}
+		}
 		return payload.ScreenName, nil
 	}
 	return "", lastErr

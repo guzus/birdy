@@ -217,7 +217,7 @@ func TestBlockAndMutePostTheUserID(t *testing.T) {
 				w.Write([]byte(`{"id_str":"42","screen_name":"Spammer"}`))
 			})
 			c.SetBlockEndpoints([]string{c.baseURL + tc.path})
-			c.SetMuteEndpoints([]string{c.baseURL + tc.path})
+			c.SetMuteEndpoint(c.baseURL + tc.path)
 
 			name, err := tc.act(c)
 			if err != nil {

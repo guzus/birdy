@@ -366,6 +366,9 @@ func runMultiFetch(cmd *cobra.Command, _ []string) error {
 			}
 			acc = picked
 		}
+		if err := ensureBirdCommandAllowed(acc, op.Args); err != nil {
+			return fmt.Errorf("op %q: %w", op.ID, err)
+		}
 		tasks = append(tasks, multiFetchTask{Op: op, Account: acc, Mutating: mutating})
 	}
 

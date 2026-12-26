@@ -88,7 +88,7 @@ then exits.`,
 	cmd.Flags().IntVar(&daemonConcurrencyFlag, "concurrency", 8,
 		"max in-flight bird invocations (>= 1)")
 	cmd.Flags().DurationVar(&daemonCacheTTLFlag, "cache-ttl", 0,
-		"in-memory result cache TTL (e.g. 30s); 0 disables caching")
+		"read cache TTL (e.g. 30s); 0 disables caching. Writes and blocked/muted lists always run")
 	return cmd
 }
 
@@ -198,6 +198,7 @@ func runDaemon(cmd *cobra.Command, _ []string) error {
 		Accounts:     st.List,
 		Concurrency:  daemonConcurrencyFlag,
 		CacheTTL:     daemonCacheTTLFlag,
+		Cacheable:    daemonCacheable,
 	})
 	if err != nil {
 		return fmt.Errorf("constructing daemon: %w", err)
@@ -220,6 +221,13 @@ func runDaemon(cmd *cobra.Command, _ []string) error {
 	}
 	fmt.Fprintln(out, "birdy daemon: stopped")
 	return nil
+}
+
+// A cached write would skip the action. Always re-read the private lists
+// too, so the next request sees the effect of a block or mute.
+func daemonCacheable(args []string) bool {
+	mutating, command := isMutatingBirdCommand(args)
+	return !mutating && !ownListCommands[command]
 }
 
 func daemonCommandRunner(st *store.Store) daemon.RunFunc {

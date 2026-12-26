@@ -934,13 +934,13 @@ a separate resolver with a different cache and a different override mechanism
 (`BIRDY_<OPERATION>_QUERY_ID`). Printing bird's shape would describe a file
 birdy never reads. See [`COMPATIBILITY.md`](COMPATIBILITY.md).
 
-Posting, replying, following, bookmarking, blocking and muting are served natively, and
-they inherit the same guards as the bird path: `BIRDY_READ_ONLY=1` and per-account
-`read_only` are enforced before the engine is chosen, so making a command
-native is never a way around them. None of the write commands retry — a
-timed-out post may have landed, and a duplicate is worse than a reported
-failure. Media upload is not implemented, so a post carrying `--media` still
-falls back to bird rather than silently dropping the attachment.
+Posting, replying, following, bookmarking, blocking and muting run natively.
+`BIRDY_READ_ONLY=1` and per-account `read_only` apply before engine selection.
+`multi-fetch` checks the entire batch before starting any operation and never
+retries a write on another account. The daemon skips its cache for writes and
+for `blocked` and `muted` so you can check the result immediately. A timeout
+can leave the outcome uncertain. Check the current state before trying again.
+Posts with `--media` still use bird for media upload.
 
 `bookmark`, `block`, `unblock`, `mute` and `unmute` have no bird counterpart. `bookmark` takes one
 or more tweet ids or URLs, like `unbookmark`; the others take a
@@ -955,10 +955,9 @@ birdy mute @noisy
 
 `blocked` and `muted` list the users an account blocks or mutes. They are also
 birdy-only, and take the paging flags `followers` does. Each account has its own
-lists, so with several accounts enabled they require `--account` instead of
-rotating. `multi-fetch` needs it too, and a daemon serves them only when started
-as `birdy --account <name> daemon`. `--all` fetches 200 users a page unless `-n`
-says otherwise:
+lists. With several accounts enabled, pass `--account` on the CLI or
+`multi-fetch`, or start the daemon with `birdy --account <name> daemon`.
+`--all` fetches 200 users a page unless you set the page size with `-n`.
 
 ```bash
 birdy --account main blocked -n 50

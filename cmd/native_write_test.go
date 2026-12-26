@@ -386,7 +386,7 @@ func TestNativeBlockAndMuteResolveTheHandle(t *testing.T) {
 		t.Run(tc.command, func(t *testing.T) {
 			c, base, paths, forms := blockServer(t, 200, `{"id_str":"42","screen_name":"Spammer"}`)
 			c.SetBlockEndpoints([]string{base + tc.path})
-			c.SetMuteEndpoints([]string{base + tc.path})
+			c.SetMuteEndpoint(base + tc.path)
 
 			var buf bytes.Buffer
 			args := nativeArgs{emoji: true, command: tc.command, positional: "@spammer", positionals: []string{"@spammer"}}

@@ -123,6 +123,37 @@ func (s *scriptedRunner) callsFor(op string) []scriptedCall {
 	return out
 }
 
+func TestMultiFetchRejectsReadOnlyWritesBeforeStartingBatch(t *testing.T) {
+	for _, tc := range []struct{ command, pin, global, want string }{
+		{"mute", "", "1", "BIRDY_READ_ONLY"},
+		{"unmute", "writer", "1", "BIRDY_READ_ONLY"},
+		{"mute", "reader", "", "read-only account"},
+		{"unmute", "reader", "", "read-only account"},
+	} {
+		t.Run(tc.command+"/"+tc.pin, func(t *testing.T) {
+			setupMultiFetchTest(t)
+			writeAccountFixtureFile(t, os.Getenv("HOME"), []map[string]any{
+				{"name": "reader", "auth_token": "a", "ct0": "b", "read_only": true},
+				{"name": "writer", "auth_token": "c", "ct0": "d"},
+			})
+			t.Setenv("BIRDY_READ_ONLY", tc.global)
+			accountFlag = tc.pin
+			multiFetchRun = func(_ context.Context, _ *store.Account, args []string) (runner.Result, string, string, error) {
+				t.Errorf("started %v before validating the batch", args)
+				return runner.Result{}, "", "", nil
+			}
+			manifest := writeMultiFetchManifest(t,
+				MultiFetchOperation{ID: "read", Args: []string{"home"}},
+				MultiFetchOperation{ID: "write", Args: []string{"--plain", tc.command, "@target"}},
+			)
+			_, _, err := runMultiFetchCmd(t, "--manifest", manifest, "--output-dir", t.TempDir())
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("got %v, want %s", err, tc.want)
+			}
+		})
+	}
+}
+
 func rateLimitedResult() (runner.Result, string, string, error) {
 	return runner.Result{ExitCode: 1, RateLimited: true}, "", "x api: HTTP 429: <html>Too Many Requests</html>", nil
 }

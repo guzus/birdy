@@ -37,9 +37,42 @@ func TestBlockAndMuteDefaultEndpoints(t *testing.T) {
 			if err := tc.call(c); err == nil {
 				t.Fatal("expected an error")
 			}
-			want := tc.method + " https://x.com/i/api/1.1/" + tc.path + ".json " + tc.method + " https://api.twitter.com/1.1/" + tc.path + ".json"
+			want := tc.method + " https://x.com/i/api/1.1/" + tc.path + ".json"
+			if tc.method == http.MethodGet {
+				want += " GET https://api.twitter.com/1.1/" + tc.path + ".json"
+			}
 			if got := strings.Join(tried, " "); got != want {
 				t.Errorf("tried %s, want %s", got, want)
+			}
+		})
+	}
+}
+
+func TestMuteDoesNotReplayOrReportUnconfirmedWrites(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		status int
+		body   string
+	}{
+		{"redirect", 307, ""},
+		{"challenge", 200, "<html>Sign in</html>"},
+		{"empty object", 200, "{}"},
+		{"unrelated code", 403, `{"errors":[{"code":160,"message":"denied"}]}`},
+		{"rate limited", 429, "slow down"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c, err := NewClient(Credentials{AuthToken: "a", CT0: "b"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			calls := 0
+			c.httpClient.Transport = roundTripFunc(func(*http.Request) (*http.Response, error) {
+				calls++
+				return &http.Response{StatusCode: tc.status, Body: io.NopCloser(strings.NewReader(tc.body)), Header: http.Header{"Location": {"/again"}}}, nil
+			})
+			_, err = c.Mute(t.Context(), "42")
+			if err == nil || calls != 1 || (tc.status == 429 && !IsRateLimited(err)) {
+				t.Fatalf("got %v after %d calls, want an error after one POST", err, calls)
 			}
 		})
 	}

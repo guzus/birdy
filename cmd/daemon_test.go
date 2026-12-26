@@ -5,13 +5,45 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"net/http/httptest"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/guzus/birdy/internal/daemon"
 	"github.com/guzus/birdy/internal/store"
 )
+
+func TestDaemonCacheDoesNotMaskMutations(t *testing.T) {
+	var ran []string
+	srv, err := daemon.NewServer(daemon.Config{
+		CacheTTL: time.Minute, Cacheable: daemonCacheable,
+		AccountCount: func() int { return 1 },
+		PickAccount:  func([]string) (*store.Account, error) { return &store.Account{Name: "a"}, nil },
+		Run: func(_ context.Context, _ *store.Account, args []string) (int, string, string, error) {
+			ran = append(ran, firstBirdCommand(args))
+			return 0, "", "", nil
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, args := range []string{
+		`"home"`, `"home"`, `"muted"`, `"--plain","mute","@target"`,
+		`"muted"`, `"unmute","@target"`, `"--plain","mute","@target"`,
+	} {
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodPost, "/run", strings.NewReader(`{"args":[`+args+`]}`))
+		srv.Handler().ServeHTTP(w, req)
+		if w.Code != http.StatusOK {
+			t.Fatal(w.Body.String())
+		}
+	}
+	if got := strings.Join(ran, " "); got != "home muted mute muted unmute mute" {
+		t.Fatalf("unexpected commands run with caching enabled: %s", got)
+	}
+}
 
 // TestDaemonCommandRegistered verifies the daemon subcommand is wired into
 // rootCmd via init(). This protects against accidental re-registration churn.
